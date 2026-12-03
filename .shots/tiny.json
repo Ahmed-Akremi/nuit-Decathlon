@@ -1,0 +1,695 @@
+{
+  "/": [
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 10,
+      "len": 34,
+      "txt": "Trusted by 2.4M athletes worldwide"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 9.5,
+      "len": 21,
+      "txt": "digital twins created"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 9.5,
+      "len": 27,
+      "txt": "fit recommendation accuracy"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 9.5,
+      "len": 22,
+      "txt": "returns with Smart Fit"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 9.5,
+      "len": 22,
+      "txt": "from verified athletes"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 9.5,
+      "len": 38,
+      "txt": "Built on 12 years ofDecathlon fit data"
+    },
+    {
+      "cls": "tryon-note",
+      "tag": "SPAN",
+      "fs": 9.5,
+      "len": 29,
+      "txt": "Your look saves automatically"
+    },
+    {
+      "cls": "stage-size",
+      "tag": "SPAN",
+      "fs": 8,
+      "len": 22,
+      "txt": "SIZE M / CORE TECH TEE"
+    },
+    {
+      "cls": "",
+      "tag": "BUTTON",
+      "fs": 10,
+      "len": 30,
+      "txt": "Build me a kit for a rainy 10K"
+    },
+    {
+      "cls": "",
+      "tag": "BUTTON",
+      "fs": 10,
+      "len": 29,
+      "txt": "I need a versatile gym outfit"
+    },
+    {
+      "cls": "",
+      "tag": "BUTTON",
+      "fs": 10,
+      "len": 45,
+      "txt": "What should I wear for my first bike commute?"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 9.5,
+      "len": 42,
+      "txt": "Ask about fit, weather, or your next goal…"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 25,
+      "txt": "items given a second life"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 20,
+      "txt": "lower carbon vs. new"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 25,
+      "txt": "guarantee on renewed gear"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 9.5,
+      "len": 21,
+      "txt": "Takes under 2 minutes"
+    },
+    {
+      "cls": "newsletter-fineprint",
+      "tag": "SPAN",
+      "fs": 9.5,
+      "len": 68,
+      "txt": "By subscribing you agree to our privacy policy. Unsubscribe anytime."
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 10,
+      "len": 48,
+      "txt": "© 2026 Decathlon Smart Twin. Concept experience."
+    }
+  ],
+  "/twin": [
+    {
+      "cls": "stage-hint",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 24,
+      "txt": "Drag to rotate your twin"
+    },
+    {
+      "cls": "twin-confidence",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "97% profile confidence"
+    },
+    {
+      "cls": "",
+      "tag": "SMALL",
+      "fs": 9,
+      "len": 38,
+      "txt": "Estimate measurements with your camera"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8,
+      "len": 64,
+      "txt": "Your measurements are stored locally and used only for your fit."
+    },
+    {
+      "cls": "newsletter-fineprint",
+      "tag": "SPAN",
+      "fs": 9.5,
+      "len": 68,
+      "txt": "By subscribing you agree to our privacy policy. Unsubscribe anytime."
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 10,
+      "len": 48,
+      "txt": "© 2026 Decathlon Smart Twin. Concept experience."
+    }
+  ],
+  "/try-on": [
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 23,
+      "txt": "Model updates instantly"
+    },
+    {
+      "cls": "",
+      "tag": "P",
+      "fs": 8.5,
+      "len": 51,
+      "txt": "Tuned to your chest, shoulder and movement profile."
+    },
+    {
+      "cls": "",
+      "tag": "SMALL",
+      "fs": 8,
+      "len": 28,
+      "txt": "3 pieces · recommended sizes"
+    },
+    {
+      "cls": "fit-intel-link",
+      "tag": "BUTTON",
+      "fs": 8.5,
+      "len": 35,
+      "txt": "Not quite right? Ask the AI Stylist"
+    },
+    {
+      "cls": "newsletter-fineprint",
+      "tag": "SPAN",
+      "fs": 9.5,
+      "len": 68,
+      "txt": "By subscribing you agree to our privacy policy. Unsubscribe anytime."
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 10,
+      "len": 48,
+      "txt": "© 2026 Decathlon Smart Twin. Concept experience."
+    }
+  ],
+  "/bike-fit": [
+    {
+      "cls": "",
+      "tag": "SMALL",
+      "fs": 8,
+      "len": 22,
+      "txt": "All measurements in cm"
+    },
+    {
+      "cls": "field-help",
+      "tag": "P",
+      "fs": 8.5,
+      "len": 53,
+      "txt": "Measure from the floor to your crotch, without shoes."
+    },
+    {
+      "cls": "bike-model-label",
+      "tag": "SPAN",
+      "fs": 7.5,
+      "len": 20,
+      "txt": "AEROROAD 900 CF / XL"
+    },
+    {
+      "cls": "",
+      "tag": "SMALL",
+      "fs": 6.5,
+      "len": 23,
+      "txt": "Heel-to-pedal alignment"
+    },
+    {
+      "cls": "",
+      "tag": "SMALL",
+      "fs": 6.5,
+      "len": 25,
+      "txt": "Comfortable arm extension"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8,
+      "len": 22,
+      "txt": "3 colourways available"
+    },
+    {
+      "cls": "",
+      "tag": "SMALL",
+      "fs": 8,
+      "len": 36,
+      "txt": "60 cm seat tube · endurance geometry"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 10,
+      "len": 23,
+      "txt": "Book a free fit session"
+    },
+    {
+      "cls": "",
+      "tag": "P",
+      "fs": 10,
+      "len": 26,
+      "txt": "Carbon endurance road bike"
+    },
+    {
+      "cls": "",
+      "tag": "P",
+      "fs": 10,
+      "len": 29,
+      "txt": "Certified pre-owned road bike"
+    },
+    {
+      "cls": "",
+      "tag": "SMALL",
+      "fs": 9,
+      "len": 27,
+      "txt": "fit recommendation accuracy"
+    },
+    {
+      "cls": "newsletter-fineprint",
+      "tag": "SPAN",
+      "fs": 9.5,
+      "len": 68,
+      "txt": "By subscribing you agree to our privacy policy. Unsubscribe anytime."
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 10,
+      "len": 48,
+      "txt": "© 2026 Decathlon Smart Twin. Concept experience."
+    }
+  ],
+  "/products": [
+    {
+      "cls": "",
+      "tag": "STRONG",
+      "fs": 8.5,
+      "len": 21,
+      "txt": "Lower-impact choices."
+    },
+    {
+      "cls": "twin-scored",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 20,
+      "txt": "Scored for your twin"
+    },
+    {
+      "cls": "",
+      "tag": "P",
+      "fs": 9.5,
+      "len": 76,
+      "txt": "We've prioritised running gear in regular fits, tuned for your 176 cm "
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 8.5,
+      "len": 22,
+      "txt": "Fits your running twin"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 9,
+      "len": 58,
+      "txt": "Every product independently verified by Decathlon athletes"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 9,
+      "len": 37,
+      "txt": "Lower-impact choices clearly labelled"
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 9,
+      "len": 38,
+      "txt": "Fit guidance personalised to your twin"
+    },
+    {
+      "cls": "newsletter-fineprint",
+      "tag": "SPAN",
+      "fs": 9.5,
+      "len": 68,
+      "txt": "By subscribing you agree to our privacy policy. Unsubscribe anytime."
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 10,
+      "len": 48,
+      "txt": "© 2026 Decathlon Smart Twin. Concept experience."
+    }
+  ],
+  "/stylist": [
+    {
+      "cls": "",
+      "tag": "SMALL",
+      "fs": 8,
+      "len": 20,
+      "txt": "DS-4821 · synced now"
+    },
+    {
+      "cls": "context-link",
+      "tag": "BUTTON",
+      "fs": 9,
+      "len": 22,
+      "txt": "View full twin profile"
+    },
+    {
+      "cls": "",
+      "tag": "LI",
+      "fs": 10,
+      "len": 31,
+      "txt": "Goal: Train for a half marathon"
+    },
+    {
+      "cls": "",
+      "tag": "LI",
+      "fs": 10,
+      "len": 20,
+      "txt": "Prefers regular fits"
+    },
+    {
+      "cls": "",
+      "tag": "BUTTON",
+      "fs": 9.5,
+      "len": 30,
+      "txt": "Build me a kit for a rainy 10K"
+    },
+    {
+      "cls": "",
+      "tag": "BUTTON",
+      "fs": 9.5,
+      "len": 29,
+      "txt": "I need a versatile gym outfit"
+    },
+    {
+      "cls": "",
+      "tag": "BUTTON",
+      "fs": 9.5,
+      "len": 45,
+      "txt": "What should I wear for my first bike commute?"
+    },
+    {
+      "cls": "",
+      "tag": "BUTTON",
+      "fs": 9.5,
+      "len": 36,
+      "txt": "Find me high-support training tights"
+    },
+    {
+      "cls": "",
+      "tag": "P",
+      "fs": 9,
+      "len": 98,
+      "txt": "Your stylist learns from every try-on and fit you save. The more you e"
+    },
+    {
+      "cls": "",
+      "tag": "BUTTON",
+      "fs": 9,
+      "len": 25,
+      "txt": "Make it more weatherproof"
+    },
+    {
+      "cls": "",
+      "tag": "BUTTON",
+      "fs": 9,
+      "len": 27,
+      "txt": "Do I need a different size?"
+    },
+    {
+      "cls": "",
+      "tag": "BUTTON",
+      "fs": 9,
+      "len": 27,
+      "txt": "Build a cycling commute kit"
+    },
+    {
+      "cls": "",
+      "tag": "BUTTON",
+      "fs": 9,
+      "len": 28,
+      "txt": "Show me something under $150"
+    },
+    {
+      "cls": "chat-disclaimer",
+      "tag": "P",
+      "fs": 7.5,
+      "len": 86,
+      "txt": "Smart Stylist provides fit guidance, not medical advice. Powered by yo"
+    },
+    {
+      "cls": "",
+      "tag": "P",
+      "fs": 10,
+      "len": 72,
+      "txt": "Your measurements narrow the field before a single product is suggeste"
+    },
+    {
+      "cls": "",
+      "tag": "P",
+      "fs": 10,
+      "len": 65,
+      "txt": "Cut, colour and the way you like gear to feel all shape the edit."
+    },
+    {
+      "cls": "",
+      "tag": "P",
+      "fs": 10,
+      "len": 55,
+      "txt": "Only gear that meets its sport's demands makes the cut."
+    },
+    {
+      "cls": "",
+      "tag": "P",
+      "fs": 10,
+      "len": 60,
+      "txt": "Durable, recycled and Second Life options get a second look."
+    },
+    {
+      "cls": "newsletter-fineprint",
+      "tag": "SPAN",
+      "fs": 9.5,
+      "len": 68,
+      "txt": "By subscribing you agree to our privacy policy. Unsubscribe anytime."
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 10,
+      "len": 48,
+      "txt": "© 2026 Decathlon Smart Twin. Concept experience."
+    }
+  ],
+  "/profile": [
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 9,
+      "len": 36,
+      "txt": "Decathlon Mission Valley · Fit Lab 2"
+    },
+    {
+      "cls": "",
+      "tag": "P",
+      "fs": 9.5,
+      "len": 64,
+      "txt": "Through smarter returns, renewed gear and consolidated delivery."
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 9,
+      "len": 24,
+      "txt": "AeroShell Cycling Jacket"
+    },
+    {
+      "cls": "newsletter-fineprint",
+      "tag": "SPAN",
+      "fs": 9.5,
+      "len": 68,
+      "txt": "By subscribing you agree to our privacy policy. Unsubscribe anytime."
+    },
+    {
+      "cls": "",
+      "tag": "SPAN",
+      "fs": 10,
+      "len": 48,
+      "txt": "© 2026 Decathlon Smart Twin. Concept experience."
+    }
+  ]
+}

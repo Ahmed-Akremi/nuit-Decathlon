@@ -1,0 +1,637 @@
+[
+  {
+    "name": "home h1 contains exact headline",
+    "pass": true,
+    "detail": "Your Body. Your Sport. Your Perfect Fit.",
+    "value": "Your Body. Your Sport. Your Perfect Fit."
+  },
+  {
+    "name": "home subtitle exact",
+    "pass": false,
+    "detail": "Discover a smarter way to choose sports equipment with your personalized digital twin. Precision fit, virtual try-on and gear that moves the way you do.",
+    "value": "Discover a smarter way to choose sports equipment with your personalized digital twin. Precision fit, virtual try-on and gear that moves the way you do."
+  },
+  {
+    "name": "hero primary CTA label",
+    "pass": true,
+    "detail": "Create My Digital Twin",
+    "value": "Create My Digital Twin"
+  },
+  {
+    "name": "hero secondary CTA label",
+    "pass": true,
+    "detail": "Explore Products",
+    "value": "Explore Products"
+  },
+  {
+    "name": "nav links count 5 desktop",
+    "pass": true,
+    "detail": 5,
+    "value": 5
+  },
+  {
+    "name": "click primary → twin",
+    "pass": true,
+    "detail": "clicked",
+    "value": "clicked"
+  },
+  {
+    "name": "twin route rendered",
+    "pass": true,
+    "detail": "#/twin|true|true",
+    "value": "#/twin|true|true"
+  },
+  {
+    "name": "twin h1 exists",
+    "pass": true,
+    "detail": "Build the twinthat moves like you.",
+    "value": "Build the twinthat moves like you."
+  },
+  {
+    "name": "twin scan starts",
+    "pass": true,
+    "detail": "clicked",
+    "value": "clicked"
+  },
+  {
+    "name": "scan completes",
+    "pass": false,
+    "detail": "overlay count 1",
+    "value": 1
+  },
+  {
+    "name": "twin next step → sport",
+    "pass": true,
+    "detail": "clicked",
+    "value": "clicked"
+  },
+  {
+    "name": "sport step visible",
+    "pass": false,
+    "detail": "0|0",
+    "value": "0|0"
+  },
+  {
+    "name": "pick cycling + goal",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "twin next → fit style",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "fit style visible",
+    "pass": false,
+    "detail": "0|0",
+    "value": "0|0"
+  },
+  {
+    "name": "create twin",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "twin completed view",
+    "pass": true,
+    "detail": "true|Meet your digital twin.",
+    "value": "true|Meet your digital twin."
+  },
+  {
+    "name": "go try-on via completed CTA",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "try-on rendered",
+    "pass": true,
+    "detail": "#/try-on|true|2",
+    "value": "#/try-on|true|2"
+  },
+  {
+    "name": "try-on second top option",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "try-on colour swatch",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "try-on bottoms tab",
+    "pass": false,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "try-on bottoms options",
+    "pass": true,
+    "detail": 2,
+    "value": 2
+  },
+  {
+    "name": "try-on shoes tab",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "try-on shoes options",
+    "pass": true,
+    "detail": 3,
+    "value": 3
+  },
+  {
+    "name": "add look to bag",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "cart opened with items",
+    "pass": true,
+    "detail": "true|3",
+    "value": "true|3"
+  },
+  {
+    "name": "close cart",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "save look",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "saved look note",
+    "pass": false,
+    "detail": 0,
+    "value": 0
+  },
+  {
+    "name": "go bike fit",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "bikefit rendered",
+    "pass": true,
+    "detail": "#/bike-fit|true",
+    "value": "#/bike-fit|true"
+  },
+  {
+    "name": "read frame rec",
+    "pass": true,
+    "detail": "M|55 cm seat tube · endurance geometry",
+    "value": "M|55 cm seat tube · endurance geometry"
+  },
+  {
+    "name": "change inseam range",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "frame rec updated",
+    "pass": true,
+    "detail": "XL|60 cm seat tube · endurance geometry",
+    "value": "XL|60 cm seat tube · endurance geometry"
+  },
+  {
+    "name": "flexibility change",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "open booking modal",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "booking modal open",
+    "pass": true,
+    "detail": "true|5",
+    "value": "true|5"
+  },
+  {
+    "name": "select slot & confirm",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "confirm booking",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "booking success",
+    "pass": true,
+    "detail": true,
+    "value": true
+  },
+  {
+    "name": "view booking in profile",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "profile shows booking",
+    "pass": true,
+    "detail": "#/profile|1",
+    "value": "#/profile|1"
+  },
+  {
+    "name": "profile tab My Twin",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "profile tab content My Twin",
+    "pass": true,
+    "detail": "1|Your body, in detail.",
+    "value": "1|Your body, in detail."
+  },
+  {
+    "name": "profile tab Wishlist",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "profile tab content Wishlist",
+    "pass": true,
+    "detail": "1|Saved for your next move.",
+    "value": "1|Saved for your next move."
+  },
+  {
+    "name": "profile tab Orders",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "profile tab content Orders",
+    "pass": true,
+    "detail": "1|Your kit, accounted for.",
+    "value": "1|Your kit, accounted for."
+  },
+  {
+    "name": "profile tab Saved Looks",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "profile tab content Saved Looks",
+    "pass": true,
+    "detail": "1|Your fitting room archive.",
+    "value": "1|Your fitting room archive."
+  },
+  {
+    "name": "profile tab Settings",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "profile tab content Settings",
+    "pass": true,
+    "detail": "1|Your account, your rules.",
+    "value": "1|Your account, your rules."
+  },
+  {
+    "name": "profile tab Overview",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "profile tab content Overview",
+    "pass": true,
+    "detail": "1|Alex's Twin",
+    "value": "1|Alex's Twin"
+  },
+  {
+    "name": "open edit profile",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "edit modal open",
+    "pass": true,
+    "detail": true,
+    "value": true
+  },
+  {
+    "name": "change name",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "save profile",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "name updated",
+    "pass": true,
+    "detail": "Jordan Lee",
+    "value": "Jordan Lee"
+  },
+  {
+    "name": "go products (hash)",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "products rendered",
+    "pass": true,
+    "detail": 13,
+    "value": 13
+  },
+  {
+    "name": "filter running",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "grid after filter",
+    "pass": true,
+    "detail": 13,
+    "value": 13
+  },
+  {
+    "name": "reset category all",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "sort price low",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "first price after sort",
+    "pass": true,
+    "detail": "$129.99",
+    "value": "$129.99"
+  },
+  {
+    "name": "wishlist toggle first",
+    "pass": true,
+    "detail": "Save AeroRun Pro 2 to wishlist",
+    "value": "Save AeroRun Pro 2 to wishlist"
+  },
+  {
+    "name": "wishlist label changed",
+    "pass": true,
+    "detail": "Remove AeroRun Pro 2 from wishlist",
+    "value": "Remove AeroRun Pro 2 from wishlist"
+  },
+  {
+    "name": "quick view first",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "quickview open",
+    "pass": true,
+    "detail": "true|AeroRun Pro 2",
+    "value": "true|AeroRun Pro 2"
+  },
+  {
+    "name": "quickview add to bag",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "cart open item",
+    "pass": true,
+    "detail": "true|4",
+    "value": "true|4"
+  },
+  {
+    "name": "apply promo SMART10",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "discount row shown",
+    "pass": true,
+    "detail": 1,
+    "value": 1
+  },
+  {
+    "name": "checkout",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "checkout form visible",
+    "pass": true,
+    "detail": true,
+    "value": true
+  },
+  {
+    "name": "place order",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "order success",
+    "pass": false,
+    "detail": "null|null",
+    "value": "null|null"
+  },
+  {
+    "name": "track order → profile",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "profile orders tab",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "new processing order present",
+    "pass": false,
+    "detail": "0|0",
+    "value": "0|0"
+  },
+  {
+    "name": "open tracking modal",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "tracking modal open",
+    "pass": false,
+    "detail": "false|0",
+    "value": "false|0"
+  },
+  {
+    "name": "close tracking",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "go stylist",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "stylist rendered",
+    "pass": true,
+    "detail": "true|1",
+    "value": "true|1"
+  },
+  {
+    "name": "type prompt",
+    "pass": false,
+    "detail": "EVAL ERROR: TypeError: Illegal invocation"
+  },
+  {
+    "name": "send prompt",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "message added",
+    "pass": false,
+    "detail": 1,
+    "value": 1
+  },
+  {
+    "name": "await reply",
+    "pass": false,
+    "detail": 1,
+    "value": 1
+  },
+  {
+    "name": "quick reply works",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "go home",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "home sections",
+    "pass": true,
+    "detail": ".hero-section:1 .how-section:1 .category-section:1 .tryon-showcase-section:1 .bike-section:1 .stylist-section:1 .sustainability-section:0 .final-cta-section:1",
+    "value": ".hero-section:1 .how-section:1 .category-section:1 .tryon-showcase-section:1 .bike-section:1 .stylist-section:1 .sustainability-section:0 .final-cta-section:1"
+  },
+  {
+    "name": "recommendation tabs",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "rail has products",
+    "pass": true,
+    "detail": 6,
+    "value": 6
+  },
+  {
+    "name": "rail next arrow",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "trade-in open",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "trade-in estimate",
+    "pass": false,
+    "detail": 0,
+    "value": 0
+  },
+  {
+    "name": "newsletter invalid",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "toast shown",
+    "pass": false,
+    "detail": 0,
+    "value": 0
+  },
+  {
+    "name": "newsletter valid",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "newsletter success",
+    "pass": true,
+    "detail": 1,
+    "value": 1
+  },
+  {
+    "name": "footer policy modal",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  },
+  {
+    "name": "policy modal open",
+    "pass": true,
+    "detail": true,
+    "value": true
+  },
+  {
+    "name": "close policy",
+    "pass": true,
+    "detail": "ok",
+    "value": "ok"
+  }
+]
