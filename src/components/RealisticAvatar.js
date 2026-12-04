@@ -11,7 +11,7 @@ export const REALISTIC_MODELS = {
   female: { url: '/models/twin-female.glb', height: 2.94, skin: '#ddb096', hair: '#3b2419', label: 'Female athlete' },
 }
 
-const GARMENTS = ['tee', 'jacket', 'shorts', 'leggings', 'shoes', 'bodice', 'skirt', 'straps']
+const GARMENTS = ['tee', 'jacket', 'shorts', 'leggings', 'shoes', 'soles', 'bodice', 'skirt', 'straps']
 const DRESS_PARTS = ['bodice', 'skirt', 'straps']
 
 // One download per file for the whole page; every canvas gets its own clone.
@@ -43,6 +43,7 @@ function makeMaterials(spec) {
     top: fabric('#101828'),
     bottom: fabric('#3643BA', 0.6),
     dress: new THREE.MeshPhysicalMaterial({ color: '#141418', roughness: 0.42, sheen: 0.8, sheenRoughness: 0.4, sheenColor: new THREE.Color('#6b6f8f'), side: THREE.DoubleSide }),
+    soles: new THREE.MeshStandardMaterial({ color: '#d3d9e2', roughness: 0.8 }),
     shoes: new THREE.MeshPhysicalMaterial({ color: '#F5F7FA', roughness: 0.45, clearcoat: 0.3, side: THREE.DoubleSide }),
   }
 }
@@ -57,6 +58,7 @@ const MESH_MATERIAL = {
   shorts: 'bottom',
   leggings: 'bottom',
   shoes: 'shoes',
+  soles: 'soles',
   bodice: 'dress',
   skirt: 'dress',
   straps: 'dress',
@@ -122,7 +124,7 @@ export function applyRealisticAppearance(human, appearance) {
     ? appearance.topStyle
     : human.bodyType === 'female' ? 'dress' : 'tee'
   const bottomStyle = appearance.bottomStyle === 'leggings' ? 'leggings' : 'shorts'
-  const visible = new Set(['shoes'])
+  const visible = new Set(['shoes', 'soles'])
   if (topStyle === 'dress') DRESS_PARTS.forEach((p) => visible.add(p))
   else {
     visible.add(topStyle)

@@ -160,7 +160,7 @@ export default function Profile() {
                   <span className="profile-live"><span className="online-dot" /> Live</span>
                 </div>
                 <div className="profile-twin-visual">
-                  <AvatarCanvas appearance={twin} label="Profile view of your digital twin" />
+                  <AvatarCanvas appearance={twin} realistic label="Profile view of your digital twin" />
                   <span className="profile-twin-id">DS-4821</span>
                   <div className="profile-twin-score"><strong>98</strong><span>% fit<br />accuracy</span></div>
                 </div>
@@ -281,7 +281,7 @@ export default function Profile() {
               </div>
               <div className="twintab-stage">
                 <span className="stage-status dark"><span className="live-indicator"><span /></span> LIVE TWIN</span>
-                <AvatarCanvas appearance={twin} label="Your digital twin on your profile" />
+                <AvatarCanvas appearance={twin} realistic label="Your digital twin on your profile" />
                 <div className="twintab-stage-foot"><span>{twin.height} cm</span><span>{twin.fit} fit</span><span>{twin.sport}</span></div>
               </div>
             </div>

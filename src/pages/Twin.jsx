@@ -131,7 +131,7 @@ export default function Twin() {
               <span className="stage-id">TWIN / DS-4821</span>
             </div>
             <div className="twin-canvas-wrap">
-              <AvatarCanvas appearance={twin} label="Your live 3D digital twin" />
+              <AvatarCanvas appearance={twin} realistic label="Your live 3D digital twin" />
               {scanning && (
                 <div className="scan-overlay">
                   <div className="scan-overlay-line" />

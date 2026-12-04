@@ -103,7 +103,7 @@ function Hero() {
             </div>
             <div className="stage-word" aria-hidden="true">TWIN</div>
             <div className="hero-canvas-wrap">
-              <AvatarCanvas appearance={appearance} label={`3D digital twin of a ${twin.height} centimetre athlete wearing a ${heroSwatches[swatch].name.toLowerCase()} kit`} />
+              <AvatarCanvas appearance={appearance} realistic label={`3D digital twin of a ${twin.height} centimetre athlete wearing a ${heroSwatches[swatch].name.toLowerCase()} kit`} />
             </div>
             <div className="float-card fit-card">
               <div className="fit-ring"><span>98</span><small>%</small></div>

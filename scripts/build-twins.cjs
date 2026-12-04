@@ -1,7 +1,7 @@
 // Builds the realistic digital-twin bodies (public/models/twin-male.glb and
 // twin-female.glb) from the MakeHuman base mesh and targets (CC0 licence).
 //
-//   node scripts/build-twins.cjs <folder containing base.obj and the .target files>
+//   node scripts/build-twins.cjs [folder]   (default: scripts/makehuman-data)
 //
 // Inputs (from github.com/makehumancommunity/makehuman, makehuman/data/):
 //   3dobjs/base.obj
@@ -9,18 +9,14 @@
 //   targets/macrodetails/universal-{male,female}-young-maxmuscle-averageweight.target
 //
 // Output meshes (names are used by src/components/RealisticAvatar.js):
-//   body, eyes, lashes, hair, tee, jacket, shorts, leggings, shoes, bodice, skirt, straps
+//   body, eyes, lashes, hair, tee, jacket, shorts, leggings, shoes, soles, bodice, skirt, straps
 // plus empty nodes "joint-*" (head, neck, eyes…) for placing details.
 
 const fs = require('fs')
 const path = require('path')
 
-const SRC = process.argv[2]
+const SRC = process.argv[2] || path.join(__dirname, 'makehuman-data')
 const OUT = path.join(__dirname, '..', 'public', 'models')
-if (!SRC) {
-  console.error('Usage: node scripts/build-twins.cjs <makehuman data folder>')
-  process.exit(1)
-}
 
 // ---------------------------------------------------------------------------
 // Parse base.obj
@@ -143,6 +139,8 @@ function buildBody(sex, muscle) {
     leggings: { offset: 0.018, faces: select((z, c) => (z.name === 'torso' && c[1] < waist) || z.name === 'thigh' || (z.name === 'shin' && z.t < 0.9)) },
     // Shoes: the foot and ankle of the tights layer, pushed out like an upper.
     shoes: { offset: 0.09, faces: select((z) => z.name === 'foot' || (z.name === 'shin' && z.t > 0.93)) },
+    // Sole band: the lower part of the foot, a little wider than the upper.
+    soles: { offset: 0.13, faces: select((z, c) => z.name === 'foot' && c[1] < Math.min(J['l-ankle'][1], J['r-ankle'][1]) - 0.42) },
     // Halter bodice: fitted from the waist to above the chest, higher at the front, open back.
     bodice: {
       offset: 0.04,

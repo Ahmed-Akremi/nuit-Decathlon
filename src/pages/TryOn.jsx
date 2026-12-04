@@ -328,7 +328,7 @@ export default function TryOn() {
               </div>
             </div>
             <div className="studio-canvas-wrap">
-              <AvatarCanvas appearance={appearance} label="3D virtual try-on of your selected outfit" />
+              <AvatarCanvas appearance={appearance} realistic label="3D virtual try-on of your selected outfit" />
             </div>
             <div className="studio-stage-side-label">DRAG TO ROTATE · PINCH TO ZOOM</div>
             <div className="studio-floating-tag tag-shoulder"><span>Shoulder</span><strong>44 cm</strong></div>

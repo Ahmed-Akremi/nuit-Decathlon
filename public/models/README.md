@@ -10,5 +10,6 @@ Inputs used:
 - `targets/macrodetails/universal-{male,female}-young-maxmuscle-averageweight.target`
 
 Each file contains the body, eyes, lashes, hair and every garment (tee, jacket,
-shorts, leggings, shoes, halter dress) as separate meshes fitted to the body.
-To regenerate: `node scripts/build-twins.cjs <folder with those files>`.
+shorts, leggings, shoes with soles, halter dress) as separate meshes fitted to the body.
+The source files are kept in `scripts/makehuman-data/` (CC0).
+To regenerate: `node scripts/build-twins.cjs`.
