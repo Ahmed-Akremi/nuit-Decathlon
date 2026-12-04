@@ -128,9 +128,9 @@ export function ProductCard({ product, compact = false, index = 0 }) {
           <span>{product.type}</span>
           <StarRating value={product.rating} count={product.reviews} />
         </div>
-        <button className="product-title-button" onClick={() => setQuickViewId(product.id)}>
+        <Link to={`/product?id=${product.id}`} className="product-title-button">
           <h3>{product.name}</h3>
-        </button>
+        </Link>
         <p className="product-subtitle">{product.subtitle}</p>
         {product.secondLife && <span className="condition-note"><Check size={12} /> {product.condition}</span>}
         <div className="product-card-footer">
@@ -324,10 +324,10 @@ export function QuickViewModal() {
         className="quickview-next"
         onClick={() => {
           setQuickViewId(null)
-          navigate('/products')
+          navigate(`/product?id=${product.id}`)
         }}
       >
-        Explore all products <ChevronRight size={15} />
+        Full product details <ChevronRight size={15} />
       </button>
     </Modal>
   )

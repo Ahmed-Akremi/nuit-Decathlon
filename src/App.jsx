@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from 'react'
 import { StoreProvider, useStore } from './store'
 import { CartDrawer, Footer, Header, InfoPage, SearchOverlay, Toast } from './components/Layout'
 import { QuickViewModal } from './components/UI'
+import AccessibilityPanel, { SkipToContent } from './components/AccessibilityPanel'
 
 const Home = lazy(() => import('./pages/Home'))
 const Twin = lazy(() => import('./pages/Twin'))
@@ -10,6 +11,7 @@ const BikeFit = lazy(() => import('./pages/BikeFit'))
 const Products = lazy(() => import('./pages/Products'))
 const Stylist = lazy(() => import('./pages/Stylist'))
 const Profile = lazy(() => import('./pages/Profile'))
+const ProductDetail = lazy(() => import('./pages/ProductDetail'))
 
 const pageRoutes = {
   '/': Home,
@@ -19,6 +21,7 @@ const pageRoutes = {
   '/products': Products,
   '/stylist': Stylist,
   '/profile': Profile,
+  '/product': ProductDetail,
 }
 
 function AppContent() {
@@ -26,6 +29,7 @@ function AppContent() {
   const Page = pageRoutes[route.path]
   return (
     <div className="app">
+      <SkipToContent />
       <Header />
       <div className="route-view" key={route.path}>
         <Suspense fallback={<div className="route-loading" aria-label="Loading page" />}>
@@ -37,6 +41,7 @@ function AppContent() {
       <SearchOverlay />
       <QuickViewModal />
       <Toast />
+      <AccessibilityPanel />
     </div>
   )
 }

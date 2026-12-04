@@ -1,4 +1,5 @@
 import { garmentProductRecords } from './garments'
+import { detailedProducts } from './productDetails'
 
 export const categories = [
   {
@@ -318,7 +319,7 @@ const baseProducts = [
   },
 ]
 
-export const products = [...baseProducts, ...garmentProductRecords]
+export const products = [...detailedProducts, ...baseProducts, ...garmentProductRecords]
 
 export const sports = [
   { id: 'running', label: 'Running', icon: 'Footprints' },

@@ -16,6 +16,14 @@ const defaultAppearance = {
   chest: 96,
 }
 
+// "Stop motion" (accessibility panel) or the OS reduced-motion setting freezes idle animation.
+function motionStill() {
+  return (
+    document.documentElement.classList.contains('a11y-still') ||
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  )
+}
+
 function disposeScene(scene, renderer) {
   scene.traverse((object) => {
     if (object.userData.shared) return
@@ -330,8 +338,9 @@ export function AvatarCanvas({
       frame = requestAnimationFrame(animate)
       if (!state.visible) return
       const delta = clock.getDelta()
-      const t = clock.elapsedTime
-      if (autoRotateRef.current) state.targetRotation += 0.007
+      const still = motionStill()
+      const t = still ? 0 : clock.elapsedTime
+      if (autoRotateRef.current && !still) state.targetRotation += 0.007
       const idleRotation = autoRotateRef.current ? 0 : Math.sin(t * 0.22) * 0.08
       const human = avatar.human
       turntable.rotation.y += (state.targetRotation + idleRotation - turntable.rotation.y) * 0.045
@@ -661,7 +670,7 @@ export function BikeCanvas({
     const animate = () => {
       frame = requestAnimationFrame(animate)
       if (!state.visible) return
-      const t = clock.getElapsedTime()
+      const t = motionStill() ? 0 : clock.getElapsedTime()
       bike.group.rotation.y += (state.baseRotation + Math.sin(t * 0.23) * 0.03 - bike.group.rotation.y) * 0.05
       bike.group.rotation.x += (state.pointerY * 0.02 - bike.group.rotation.x) * 0.04
       bike.group.position.y = Math.sin(t * 0.9) * 0.01

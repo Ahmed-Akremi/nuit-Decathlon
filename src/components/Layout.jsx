@@ -384,7 +384,11 @@ export function CartDrawer() {
   const [promoApplied, setPromoApplied] = useState(false)
 
   const items = cart
-    .map((item) => ({ ...item, product: products.find((p) => p.id === item.productId) }))
+    .map((item) => {
+      const product = products.find((p) => p.id === item.productId)
+      // Pack offers carry their own price per cart line.
+      return { ...item, product: product && item.unitPrice ? { ...product, price: item.unitPrice } : product }
+    })
     .filter((item) => item.product)
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.qty, 0)
   const shipping = subtotal >= 75 || subtotal === 0 ? 0 : 5.99

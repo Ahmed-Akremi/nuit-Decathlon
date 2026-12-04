@@ -60,6 +60,26 @@ export function StoreProvider({ children }) {
   const [savedLooks, setSavedLooks] = useState(saved.savedLooks || [])
   const [booking, setBooking] = useState(saved.booking || null)
   const [stylistSeed, setStylistSeed] = useState('')
+  // Accessibility & personalisation preferences (Level 3 / Level 4).
+  const [prefs, setPrefsState] = useState(() => ({
+    reading: false,
+    contrast: false,
+    dyslexia: false,
+    motion: false,
+    fontScale: 1,
+    level: 'beginner',
+    ...(saved.prefs || {}),
+  }))
+  const setPrefs = (patch) => setPrefsState((current) => ({ ...current, ...patch }))
+
+  useEffect(() => {
+    const root = document.documentElement
+    root.classList.toggle('a11y-reading', prefs.reading)
+    root.classList.toggle('a11y-contrast', prefs.contrast)
+    root.classList.toggle('a11y-dyslexia', prefs.dyslexia)
+    root.classList.toggle('a11y-still', prefs.motion)
+    root.style.fontSize = `${Math.round(prefs.fontScale * 100)}%`
+  }, [prefs])
 
   useEffect(() => {
     const onHash = () => {
@@ -73,9 +93,9 @@ export function StoreProvider({ children }) {
   useEffect(() => {
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ twin, look, bikeFit, cart, wishlist, orders, savedLooks, booking }),
+      JSON.stringify({ twin, look, bikeFit, cart, wishlist, orders, savedLooks, booking, prefs }),
     )
-  }, [twin, look, bikeFit, cart, wishlist, orders, savedLooks, booking])
+  }, [twin, look, bikeFit, cart, wishlist, orders, savedLooks, booking, prefs])
 
   useEffect(() => {
     if (!toast) return
@@ -108,7 +128,7 @@ export function StoreProvider({ children }) {
       if (existing) {
         return current.map((item) => (item.key === key ? { ...item, qty: item.qty + qty } : item))
       }
-      return [...current, { key, productId: product.id, size, color, qty }]
+      return [...current, { key, productId: product.id, size, color, qty, unitPrice: options.unitPrice }]
     })
     notify(`${product.name} added to your bag`)
     if (options.open !== false) setCartOpen(true)
@@ -155,7 +175,7 @@ export function StoreProvider({ children }) {
     if (!cart.length) return null
     const subtotal = cart.reduce((sum, item) => {
       const product = products.find((p) => p.id === item.productId)
-      return sum + (product?.price || 0) * item.qty
+      return sum + (item.unitPrice ?? product?.price ?? 0) * item.qty
     }, 0)
     const order = {
       id: `DS-${Math.floor(28500 + Math.random() * 1400)}`,
@@ -221,6 +241,8 @@ export function StoreProvider({ children }) {
     setBooking,
     stylistSeed,
     setStylistSeed,
+    prefs,
+    setPrefs,
   }
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>

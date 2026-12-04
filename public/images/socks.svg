@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Pair of white running ankle socks">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eceefb"/><stop offset="1" stop-color="#d9ddf5"/></linearGradient>
+    <linearGradient id="knit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e9f0"/></linearGradient>
+    <pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.6" fill="#c9cfdc"/></pattern>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <g transform="translate(180 170) rotate(-12)">
+    <path d="M60 0h150v260c0 40 20 60 60 80l110 50c45 22 50 95-10 105H120C60 495 20 450 20 390V40C20 18 38 0 60 0z" fill="url(#knit)" stroke="#b8bfce" stroke-width="4"/>
+    <rect x="60" y="0" width="150" height="42" rx="10" fill="#3643ba"/>
+    <path d="M70 110h130v120H70z" fill="url(#mesh)" opacity=".9"/>
+    <path d="M30 380c30 70 70 90 120 95" fill="none" stroke="#3643ba" stroke-width="16" stroke-linecap="round" opacity=".85"/>
+    <path d="M340 400c40 10 75 30 70 80" fill="none" stroke="#9aa3b6" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(330 220) rotate(8)">
+    <path d="M60 0h150v260c0 40 20 60 60 80l110 50c45 22 50 95-10 105H120C60 495 20 450 20 390V40C20 18 38 0 60 0z" fill="url(#knit)" stroke="#b8bfce" stroke-width="4"/>
+    <rect x="60" y="0" width="150" height="42" rx="10" fill="#3643ba"/>
+    <path d="M70 110h130v120H70z" fill="url(#mesh)" opacity=".9"/>
+    <path d="M30 380c30 70 70 90 120 95" fill="none" stroke="#3643ba" stroke-width="16" stroke-linecap="round" opacity=".85"/>
+    <path d="M340 400c40 10 75 30 70 80" fill="none" stroke="#9aa3b6" stroke-width="14" stroke-linecap="round"/>
+  </g>
+</svg>

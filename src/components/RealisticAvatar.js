@@ -36,7 +36,7 @@ function makeMaterials(spec) {
       clearcoatRoughness: 0.7,
     }),
     eyes: new THREE.MeshPhysicalMaterial({ color: '#f4f1ec', roughness: 0.15, clearcoat: 1 }),
-    iris: new THREE.MeshStandardMaterial({ color: '#4b3526', roughness: 0.35 }),
+    iris: new THREE.MeshStandardMaterial({ color: '#5a3f2b', roughness: 0.3 }),
     pupil: new THREE.MeshBasicMaterial({ color: '#080808' }),
     lashes: new THREE.MeshStandardMaterial({ color: '#1b1411', roughness: 0.9, side: THREE.DoubleSide }),
     hair: new THREE.MeshStandardMaterial({ color: spec.hair, roughness: 0.78, side: THREE.DoubleSide }),
@@ -89,10 +89,10 @@ export async function createRealisticHuman(bodyType) {
     const node = model.getObjectByName(name)
     if (!node) return
     const iris = new THREE.Mesh(new THREE.SphereGeometry(eyeRadius * 0.52, 20, 14), mats.iris)
-    iris.position.z = eyeRadius * 0.93
-    iris.scale.z = 0.3
+    iris.position.z = eyeRadius * 1.1
+    iris.scale.z = 0.25
     const pupil = new THREE.Mesh(new THREE.SphereGeometry(eyeRadius * 0.24, 14, 10), mats.pupil)
-    pupil.position.z = eyeRadius * 1.02
+    pupil.position.z = eyeRadius * 1.17
     pupil.scale.z = 0.3
     node.add(iris, pupil)
   })
