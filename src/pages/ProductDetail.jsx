@@ -356,7 +356,7 @@ function TechnicalProduct({ product }) {
     <>
       <div className="pdp-hero pdp-hero-technical">
         <div className="pdp-media pdp-media-3d" style={{ '--terrain': terrain.tone }}>
-          <BikeCanvas accent="#3643BA" label={`3D view of the ${product.name}`} />
+          <BikeCanvas accent="#4B5D3A" variant="gravel" label={`3D view of the ${product.name}`} />
           <div className="pdp-terrain-card" aria-live="polite">
             <strong>{terrain.label}</strong>
             <span><Gauge size={14} /> Tyre pressure {terrain.pressure}</span>

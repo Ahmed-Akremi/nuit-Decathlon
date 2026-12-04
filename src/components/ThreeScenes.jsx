@@ -1,6 +1,8 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { applyHumanAppearance, buildHuman } from './HumanAvatar'
+import { buildBike } from './BikeModel'
 import { applyRealisticAppearance, createRealisticHuman } from './RealisticAvatar'
 
 const defaultAppearance = {
@@ -39,32 +41,6 @@ function disposeScene(scene, renderer) {
     }
   })
   renderer.dispose()
-}
-
-function addTube(parent, start, end, radius, material, radialSegments = 12) {
-  const a = new THREE.Vector3(...start)
-  const b = new THREE.Vector3(...end)
-  const direction = new THREE.Vector3().subVectors(b, a)
-  const length = direction.length()
-  const geometry = new THREE.CylinderGeometry(radius, radius, length, radialSegments)
-  const mesh = new THREE.Mesh(geometry, material)
-  mesh.userData.baseLength = length
-  mesh.position.copy(a).add(b).multiplyScalar(0.5)
-  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize())
-  mesh.castShadow = true
-  mesh.receiveShadow = true
-  parent.add(mesh)
-  return mesh
-}
-
-function updateTube(mesh, start, end) {
-  const a = new THREE.Vector3(...start)
-  const b = new THREE.Vector3(...end)
-  const direction = new THREE.Vector3().subVectors(b, a)
-  const length = direction.length()
-  mesh.position.copy(a).add(b).multiplyScalar(0.5)
-  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize())
-  mesh.scale.y = length / mesh.userData.baseLength
 }
 
 function disposeObject(object) {
@@ -392,175 +368,18 @@ export function AvatarCanvas({
   )
 }
 
-function buildBike(saddleHeight = 72.4) {
-  const group = new THREE.Group()
-  const frameMaterial = new THREE.MeshPhysicalMaterial({
-    color: '#3643ba',
-    roughness: 0.3,
-    metalness: 0.38,
-    clearcoat: 0.5,
-    clearcoatRoughness: 0.3,
-  })
-  const darkMetal = new THREE.MeshStandardMaterial({ color: '#20252c', roughness: 0.4, metalness: 0.62 })
-  const rubber = new THREE.MeshStandardMaterial({ color: '#111315', roughness: 0.95, metalness: 0.01 })
-  const alloy = new THREE.MeshStandardMaterial({ color: '#aeb7c0', roughness: 0.34, metalness: 0.78 })
-  const white = new THREE.MeshStandardMaterial({ color: '#f0f2f4', roughness: 0.48, metalness: 0.08 })
-  const accent = new THREE.MeshStandardMaterial({ color: '#e8edf2', roughness: 0.42, metalness: 0.22 })
-  const shadowMat = new THREE.MeshBasicMaterial({ color: '#8fa0b0', transparent: true, opacity: 0.045 })
-
-  const R = 0.69
-  const rear = [-1.46, 0.71, 0]
-  const front = [1.46, 0.71, 0]
-  const bottomBracket = [-0.31, 0.53, 0]
-  const seatTop = [-0.7, 1.64, 0]
-  const headTop = [1.03, 1.52, 0]
-  const headBottom = [1.12, 1.26, 0]
-
-  function createWheel(x, y) {
-    const wheel = new THREE.Group()
-    wheel.position.set(x, y, 0)
-    const tire = new THREE.Mesh(new THREE.TorusGeometry(R, 0.055, 14, 72), rubber)
-    tire.castShadow = true
-    tire.receiveShadow = true
-    wheel.add(tire)
-    const sidewall = new THREE.Mesh(
-      new THREE.TorusGeometry(R - 0.052, 0.009, 6, 72),
-      new THREE.MeshStandardMaterial({ color: '#303438', roughness: 0.82 }),
-    )
-    sidewall.position.z = 0.035
-    wheel.add(sidewall)
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(R - 0.075, 0.014, 8, 72), darkMetal)
-    wheel.add(rim)
-    const spokeMaterial = new THREE.LineBasicMaterial({ color: '#aeb7c0', transparent: true, opacity: 0.72 })
-    const points = []
-    const spokeCount = 24
-    for (let side = -1; side <= 1; side += 2) {
-      const z = side * 0.045
-      for (let i = 0; i < spokeCount; i += 1) {
-        const hubAngle = (i / spokeCount) * Math.PI * 2
-        const rimAngle = ((i + (i % 2 === 0 ? 2 : -2)) / spokeCount) * Math.PI * 2
-        const flangeRadius = 0.065
-        const rimRadius = R - 0.09
-        points.push(
-          Math.cos(hubAngle) * flangeRadius,
-          Math.sin(hubAngle) * flangeRadius,
-          z,
-          Math.cos(rimAngle) * rimRadius,
-          Math.sin(rimAngle) * rimRadius,
-          z,
-        )
-      }
-    }
-    const spokeGeometry = new THREE.BufferGeometry()
-    spokeGeometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3))
-    wheel.add(new THREE.LineSegments(spokeGeometry, spokeMaterial))
-    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.2, 20), alloy)
-    hub.rotation.x = Math.PI / 2
-    wheel.add(hub)
-    const rotor = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.008, 6, 48), alloy)
-    rotor.position.z = 0.105
-    wheel.add(rotor)
-    group.add(wheel)
-  }
-
-  createWheel(rear[0], rear[1])
-  createWheel(front[0], front[1])
-
-  addTube(group, rear, bottomBracket, 0.026, darkMetal, 10)
-  addTube(group, rear, seatTop, 0.026, darkMetal, 10)
-  addTube(group, bottomBracket, seatTop, 0.047, frameMaterial, 16)
-  addTube(group, seatTop, headTop, 0.045, frameMaterial, 16)
-  addTube(group, bottomBracket, headBottom, 0.05, frameMaterial, 16)
-  addTube(group, [headBottom[0], headBottom[1], -0.06], [front[0], front[1], -0.06], 0.032, frameMaterial, 14)
-  addTube(group, [headBottom[0], headBottom[1], 0.06], [front[0], front[1], 0.06], 0.032, frameMaterial, 14)
-  addTube(group, headTop, headBottom, 0.055, frameMaterial, 16)
-
-  // Seatpost and saddle.
-  const seatpost = addTube(group, seatTop, [-0.73, 1.82, 0], 0.025, alloy, 10)
-  const saddleAssembly = new THREE.Group()
-  const saddle = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.25, 8, 20), darkMetal)
-  saddle.rotation.z = Math.PI / 2
-  saddle.scale.set(1, 0.5, 1.2)
-  saddle.position.set(-0.1, 0.04, 0)
-  saddle.castShadow = true
-  saddleAssembly.position.set(-0.83, 1.82, 0)
-  saddleAssembly.add(saddle)
-  group.add(saddleAssembly)
-
-  // Stem, bars and drops.
-  addTube(group, headTop, [1.12, 1.62, 0], 0.024, darkMetal, 10)
-  addTube(group, [1.12, 1.62, -0.25], [1.12, 1.62, 0.25], 0.02, darkMetal, 10)
-  const dropCurve = (z) => {
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(1.12, 1.62, z),
-      new THREE.Vector3(1.31, 1.62, z),
-      new THREE.Vector3(1.38, 1.52, z),
-      new THREE.Vector3(1.36, 1.39, z),
-      new THREE.Vector3(1.22, 1.37, z),
-      new THREE.Vector3(1.16, 1.46, z),
-    ])
-    const bar = new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 0.018, 8, false), darkMetal)
-    bar.castShadow = true
-    group.add(bar)
-  }
-  dropCurve(-0.25)
-  dropCurve(0.25)
-
-  // Crank and pedals.
-  const chainring = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.018, 8, 42), alloy)
-  chainring.position.set(bottomBracket[0], bottomBracket[1], -0.09)
-  group.add(chainring)
-  const chainringInner = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.012, 6, 28), darkMetal)
-  chainringInner.position.copy(chainring.position)
-  group.add(chainringInner)
-  addTube(group, [bottomBracket[0], bottomBracket[1], 0.02], [-0.21, 0.36, 0.02], 0.018, alloy, 8)
-  addTube(group, [bottomBracket[0], bottomBracket[1], 0.02], [-0.42, 0.69, 0.02], 0.018, alloy, 8)
-  const pedal = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.025, 0.1), darkMetal)
-  pedal.position.set(-0.42, 0.69, 0.06)
-  group.add(pedal)
-
-  // Bottle cage + bottle.
-  addTube(group, [-0.15, 1.26, 0], [0.2, 1.34, 0], 0.05, white, 12)
-  const bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.2, 16), accent)
-  bottle.position.set(-0.11, 1.22, 0)
-  bottle.rotation.z = 0.39
-  group.add(bottle)
-
-  // Chain.
-  const chainPoints = [
-    new THREE.Vector3(bottomBracket[0], bottomBracket[1] + 0.16, -0.1),
-    new THREE.Vector3(rear[0], rear[1] + 0.065, -0.1),
-    new THREE.Vector3(rear[0], rear[1] - 0.065, -0.1),
-    new THREE.Vector3(bottomBracket[0], bottomBracket[1] - 0.16, -0.1),
-    new THREE.Vector3(bottomBracket[0], bottomBracket[1] + 0.16, -0.1),
-  ]
-  const chainGeometry = new THREE.BufferGeometry().setFromPoints(chainPoints)
-  group.add(new THREE.Line(chainGeometry, new THREE.LineBasicMaterial({ color: '#95a4b6' })))
-
-  // Glowing floor halo.
-  const floorShadow = new THREE.Mesh(new THREE.RingGeometry(1.55, 2.05, 80), shadowMat)
-  floorShadow.rotation.x = -Math.PI / 2
-  floorShadow.position.y = 0.005
-  group.add(floorShadow)
-
-  function updateFit(nextSaddleHeight) {
-    const offset = (nextSaddleHeight - 72.4) * 0.02
-    saddleAssembly.position.y = 1.82 + offset
-    updateTube(seatpost, seatTop, [-0.73 - offset * 0.25, 1.82 + offset, 0])
-  }
-  updateFit(saddleHeight)
-
-  return { group, materials: { frameMaterial }, updateFit }
-}
-
 export function BikeCanvas({
   className = '',
   accent = '#3643BA',
   saddleHeight = 72.4,
   label = 'Interactive 3D road bike',
+  variant = 'road',
 }) {
   const containerRef = useRef(null)
   const bikeRef = useRef(null)
+  // Bumped when a container that had no size at mount (hidden / revealing
+  // section) finally gets one, so the scene is created then.
+  const [sized, setSized] = useState(0)
 
   useEffect(() => {
     const bike = bikeRef.current
@@ -574,7 +393,13 @@ export function BikeCanvas({
     if (!container) return
     let width = container.clientWidth
     let height = container.clientHeight
-    if (!width || !height) return
+    if (!width || !height) {
+      const waitForSize = new ResizeObserver(() => {
+        if (container.clientWidth && container.clientHeight) setSized((n) => n + 1)
+      })
+      waitForSize.observe(container)
+      return () => waitForSize.disconnect()
+    }
 
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100)
@@ -587,16 +412,30 @@ export function BikeCanvas({
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.16
+    renderer.toneMappingExposure = 1.0
     renderer.outputColorSpace = THREE.SRGBColorSpace
     container.appendChild(renderer.domElement)
 
-    const ambient = new THREE.HemisphereLight('#edf2f6', '#303944', 1.35)
+    // Studio reflections for paint, alloy and rubber.
+    const pmrem = new THREE.PMREMGenerator(renderer)
+    const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
+    scene.environment = envTexture
+    pmrem.dispose()
+
+    // Soft contact shadow on an invisible floor.
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.22 }))
+    floor.rotation.x = -Math.PI / 2
+    floor.receiveShadow = true
+    scene.add(floor)
+
+    const ambient = new THREE.HemisphereLight('#edf2f6', '#303944', 0.55)
     scene.add(ambient)
-    const key = new THREE.DirectionalLight('#ffffff', 4.2)
-    key.position.set(3.5, 6, 5)
+    const key = new THREE.DirectionalLight('#ffffff', 2.6)
+    key.position.set(1.5, 7, 3)
     key.castShadow = true
-    key.shadow.mapSize.set(1024, 1024)
+    key.shadow.mapSize.set(2048, 2048)
+    key.shadow.radius = 4
+    key.shadow.bias = -0.0004
     key.shadow.camera.near = 0.1
     key.shadow.camera.far = 20
     key.shadow.camera.left = -4
@@ -604,14 +443,14 @@ export function BikeCanvas({
     key.shadow.camera.top = 4
     key.shadow.camera.bottom = -2
     scene.add(key)
-    const rim = new THREE.DirectionalLight('#c6d5e5', 2.2)
+    const rim = new THREE.DirectionalLight('#c6d5e5', 1.4)
     rim.position.set(-4, 2.5, -3)
     scene.add(rim)
-    const fill = new THREE.PointLight('#ffffff', 9, 9, 2)
+    const fill = new THREE.PointLight('#ffffff', 3, 9, 2)
     fill.position.set(2, 1.3, 3)
     scene.add(fill)
 
-    const bike = buildBike(saddleHeight)
+    const bike = buildBike(saddleHeight, { gravel: variant === 'gravel' })
     bike.group.rotation.y = -0.4
     scene.add(bike.group)
     bikeRef.current = bike
@@ -689,9 +528,10 @@ export function BikeCanvas({
       container.removeEventListener('pointerleave', onPointerUp)
       bikeRef.current = null
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement)
+      envTexture.dispose()
       disposeScene(scene, renderer)
     }
-  }, [])
+  }, [variant, sized])
 
   return (
     <div
