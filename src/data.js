@@ -67,7 +67,7 @@ export const products = [
     reviews: 846,
     image: '/images/shoe2.jpg',
     badge: 'New',
-    colors: ['#F5F7FA', '#0072CE', '#D7E8F7'],
+    colors: ['#F5F7FA', '#3643BA', '#D7E8F7'],
     colorName: 'Cloud White',
     sizes: ['7', '8', '8.5', '9', '9.5', '10', '10.5', '11', '12'],
     description:
@@ -88,7 +88,7 @@ export const products = [
     reviews: 621,
     image: '/images/shoe3.jpg',
     badge: 'Twin pick',
-    colors: ['#F5F7FA', '#101828', '#0072CE'],
+    colors: ['#F5F7FA', '#101828', '#3643BA'],
     colorName: 'Arctic White',
     sizes: ['6', '7', '8', '9', '10', '11', '12'],
     description:
@@ -131,7 +131,7 @@ export const products = [
     reviews: 328,
     image: '/images/jacket1.jpg',
     badge: 'Staff pick',
-    colors: ['#101828', '#0072CE', '#FA5A3D'],
+    colors: ['#101828', '#3643BA', '#FA5A3D'],
     colorName: 'Midnight',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     description:
@@ -152,7 +152,7 @@ export const products = [
     reviews: 1102,
     image: '/images/tshirt1.jpg',
     badge: 'Everyday essential',
-    colors: ['#F5F7FA', '#101828', '#0072CE'],
+    colors: ['#F5F7FA', '#101828', '#3643BA'],
     colorName: 'Optic White',
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     description:
@@ -173,7 +173,7 @@ export const products = [
     reviews: 714,
     image: '/images/leggings1.jpg',
     badge: 'Twin pick',
-    colors: ['#101828', '#0072CE', '#D7E8F7'],
+    colors: ['#101828', '#3643BA', '#D7E8F7'],
     colorName: 'Midnight',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     description:
@@ -194,7 +194,7 @@ export const products = [
     reviews: 2084,
     image: '/images/leggings1.jpg',
     badge: 'Top rated',
-    colors: ['#101828', '#4A2334', '#0072CE'],
+    colors: ['#101828', '#4A2334', '#3643BA'],
     colorName: 'Midnight',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     description:
@@ -215,7 +215,7 @@ export const products = [
     reviews: 168,
     image: '/images/bike1.jpg',
     badge: 'Bike Fit ready',
-    colors: ['#0072CE', '#101828', '#D7E8F7'],
+    colors: ['#3643BA', '#101828', '#D7E8F7'],
     colorName: 'Racing Blue',
     sizes: ['S', 'M', 'L', 'XL'],
     description:
@@ -237,7 +237,7 @@ export const products = [
     reviews: 533,
     image: '/images/bag1.jpg',
     badge: 'New',
-    colors: ['#101828', '#556B4E', '#0072CE'],
+    colors: ['#101828', '#556B4E', '#3643BA'],
     colorName: 'Graphite',
     sizes: ['One size'],
     description:
@@ -278,7 +278,7 @@ export const products = [
     reviews: 1962,
     image: '/images/hero-athlete2.jpg',
     badge: 'Second Life',
-    colors: ['#F5F7FA', '#0072CE'],
+    colors: ['#F5F7FA', '#3643BA'],
     colorName: 'White / Blue',
     sizes: ['8', '9', '10', '11'],
     description:
@@ -302,7 +302,7 @@ export const products = [
     reviews: 74,
     image: '/images/bike1.jpg',
     badge: 'Second Life',
-    colors: ['#0072CE'],
+    colors: ['#3643BA'],
     colorName: 'Racing Blue',
     sizes: ['M', 'L'],
     description:
@@ -398,7 +398,7 @@ export const initialTwin = {
   topStyle: 'tee',
   topColor: '#101828',
   bottomStyle: 'shorts',
-  bottomColor: '#0072CE',
+  bottomColor: '#3643BA',
   shoeColor: '#F5F7FA',
   scanned: true,
 }
@@ -407,7 +407,7 @@ export const initialLook = {
   topStyle: 'tee',
   topColor: '#101828',
   bottomStyle: 'shorts',
-  bottomColor: '#0072CE',
+  bottomColor: '#3643BA',
   shoeProduct: 'aerorun-pro',
   shoeColor: '#F5F7FA',
   size: 'M',

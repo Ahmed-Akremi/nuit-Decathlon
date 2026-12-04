@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react'
 import { useStore } from '../store'
+import DecathlonLogo from '../components/DecathlonLogo'
 import { products, stylistPrompts, getRecommendedSize } from '../data'
 import { TwinOrb } from '../components/ThreeScenes'
 import { Button, Eyebrow, StarRating } from '../components/UI'
@@ -278,7 +279,7 @@ export default function Stylist() {
                   <div className="message-avatar"><TwinOrb /></div>
                 )}
                 <div className="message-content">
-                  {message.role === 'assistant' && <span className="message-brand">SMART STYLIST</span>}
+                  {message.role === 'assistant' && <span className="message-brand"><DecathlonLogo markOnly className="brand-orbit" title="Decathlon" />SMART STYLIST</span>}
                   {message.title && <h3>{message.title}</h3>}
                   <p>{message.text}</p>
                   {message.tags && (
@@ -321,7 +322,7 @@ export default function Stylist() {
               <div className="message-row assistant">
                 <div className="message-avatar"><TwinOrb /></div>
                 <div className="message-content">
-                  <span className="message-brand">SMART STYLIST</span>
+                  <span className="message-brand"><DecathlonLogo markOnly className="brand-orbit" title="Decathlon" />SMART STYLIST</span>
                   <div className="typing-bubble">
                     <span /><span /><span />
                     <em>Checking your fit and the collection…</em>

@@ -3,10 +3,10 @@
    ========================================================= */
 
 :root {
-  --blue: #0072ce;
-  --blue-dark: #005ba6;
-  --blue-soft: #e8f3fd;
-  --blue-pale: #f1f8fe;
+  --blue: #3643ba;
+  --blue-dark: #2a3496;
+  --blue-soft: #eceefb;
+  --blue-pale: #f5f6fd;
   --navy: #101828;
   --navy-deep: #0a1220;
   --ink: #0b1220;
@@ -289,7 +289,7 @@ ul {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: rgba(0, 114, 206, 0.12);
+  background: rgba(54, 67, 186, 0.12);
   flex: 0 0 auto;
 }
 
@@ -304,10 +304,10 @@ ul {
 @keyframes live-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(0, 114, 206, 0.45);
+    box-shadow: 0 0 0 0 rgba(54, 67, 186, 0.45);
   }
   60% {
-    box-shadow: 0 0 0 5px rgba(0, 114, 206, 0);
+    box-shadow: 0 0 0 5px rgba(54, 67, 186, 0);
   }
 }
 
@@ -377,12 +377,12 @@ ul {
 .btn-primary {
   background: var(--blue);
   color: #fff;
-  box-shadow: 0 10px 22px -12px rgba(0, 114, 206, 0.7);
+  box-shadow: 0 10px 22px -12px rgba(54, 67, 186, 0.7);
 }
 
 .btn-primary:hover {
   background: var(--blue-dark);
-  box-shadow: 0 16px 30px -12px rgba(0, 114, 206, 0.6);
+  box-shadow: 0 16px 30px -12px rgba(54, 67, 186, 0.6);
 }
 
 .btn-dark {
@@ -558,62 +558,29 @@ ul {
   flex: 0 0 auto;
 }
 
-.brand-mark {
-  width: 26px;
-  height: 30px;
-  position: relative;
-  display: inline-block;
-}
-
-.brand-mark span {
-  position: absolute;
-  width: 7px;
-  border-radius: 2px;
-  background: var(--blue);
-  transform: skew(-15deg);
-  left: 0;
-}
-
-.brand-mark span:nth-child(1) {
-  height: 30px;
-  bottom: 0;
-}
-
-.brand-mark span:nth-child(2) {
+.brand-logo {
+  display: block;
   height: 22px;
-  bottom: 0;
-  left: 9px;
-  background: #3396e0;
+  width: auto;
+  color: var(--blue);
+  flex: 0 0 auto;
 }
 
-.brand-mark span:nth-child(3) {
-  height: 14px;
-  bottom: 0;
-  left: 18px;
-  background: #80bdec;
-}
-
-.brand-wordmark {
-  display: flex;
-  flex-direction: column;
-  line-height: 1;
-}
-
-.brand-decathlon {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.17em;
-  color: var(--navy);
+.brand-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--line-dark);
 }
 
 .brand-smart {
-  margin-top: 4px;
   font-size: 10.5px;
   font-weight: 750;
   letter-spacing: 0.18em;
-  color: var(--muted);
+  line-height: 1;
+  color: var(--muted-dark);
   display: flex;
   gap: 5px;
+  white-space: nowrap;
 }
 
 .brand-smart span {
@@ -911,8 +878,16 @@ ul {
   line-height: 1.7;
 }
 
-.footer-brand-column .brand-decathlon {
+.footer-brand-column .brand-logo {
   color: #fff;
+}
+
+.footer-brand-column .brand-divider {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.footer-brand-column .brand-smart span {
+  color: #a3aaeb;
 }
 
 .footer-brand-column .brand-smart {
@@ -2552,14 +2527,14 @@ ul {
 .twin-orb-ring {
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(0, 114, 206, 0.36);
+  border: 1px solid rgba(54, 67, 186, 0.36);
   border-radius: 50%;
   transform: rotate(30deg) scaleY(0.45);
 }
 
 .twin-orb-ring.ring-two {
   transform: rotate(-40deg) scaleY(0.55);
-  border-color: rgba(0, 114, 206, 0.2);
+  border-color: rgba(54, 67, 186, 0.2);
 }
 
 .twin-orb-ring.ring-three {
@@ -2572,7 +2547,7 @@ ul {
   height: 11px;
   border-radius: 50%;
   background: var(--blue);
-  box-shadow: 0 0 18px rgba(0, 114, 206, 0.55);
+  box-shadow: 0 0 18px rgba(54, 67, 186, 0.55);
 }
 
 /* ---------- Empty state ---------- */
@@ -2681,7 +2656,7 @@ ul {
   right: 0;
   width: 58%;
   height: 100%;
-  background-image: radial-gradient(rgba(0, 114, 206, 0.13) 0.8px, transparent 0.8px);
+  background-image: radial-gradient(rgba(54, 67, 186, 0.13) 0.8px, transparent 0.8px);
   background-size: 24px 24px;
   mask-image: linear-gradient(to left, #000 45%, transparent 100%);
   opacity: 0.42;
@@ -2849,7 +2824,7 @@ ul {
   left: 50%;
   top: 49%;
   transform: translate(-50%, -50%);
-  border: 1px solid rgba(0, 114, 206, 0.1);
+  border: 1px solid rgba(54, 67, 186, 0.1);
   border-radius: 50%;
 }
 
@@ -2861,7 +2836,7 @@ ul {
   left: 50%;
   top: 49%;
   transform: translate(-50%, -50%);
-  border: 1px solid rgba(0, 114, 206, 0.055);
+  border: 1px solid rgba(54, 67, 186, 0.055);
   border-radius: 50%;
 }
 
@@ -2917,7 +2892,7 @@ ul {
   font-weight: 700;
   line-height: 0.8;
   letter-spacing: -0.09em;
-  color: rgba(0, 114, 206, 0.055);
+  color: rgba(54, 67, 186, 0.055);
   pointer-events: none;
 }
 
@@ -3061,7 +3036,7 @@ ul {
   left: 13%;
   right: 13%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 114, 206, 0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgba(54, 67, 186, 0.4), transparent);
   z-index: 3;
   animation: scan-move 6s ease-in-out infinite;
   pointer-events: none;
@@ -3292,7 +3267,7 @@ ul {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(0, 114, 206, 0.14) 0.7px, transparent 0.7px);
+  background-image: radial-gradient(rgba(54, 67, 186, 0.14) 0.7px, transparent 0.7px);
   background-size: 16px 16px;
   opacity: 0.35;
 }
@@ -3310,7 +3285,7 @@ ul {
 .scan-ring {
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(0, 114, 206, 0.25);
+  border: 1px solid rgba(54, 67, 186, 0.25);
   border-radius: 50%;
 }
 
@@ -3408,7 +3383,7 @@ ul {
 .garment-pulse {
   position: absolute;
   inset: 0;
-  border: 1px dashed rgba(0, 114, 206, 0.3);
+  border: 1px dashed rgba(54, 67, 186, 0.3);
   border-radius: 50%;
   animation: spin-slow 16s linear infinite;
 }
@@ -3873,7 +3848,7 @@ ul {
   width: 500px;
   height: 500px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 114, 206, 0.17), transparent 68%);
+  background: radial-gradient(circle, rgba(54, 67, 186, 0.17), transparent 68%);
   right: 16%;
   top: -25%;
   pointer-events: none;
@@ -3944,7 +3919,7 @@ input[type='range']::-webkit-slider-thumb {
   border-radius: 50%;
   background: #fff;
   border: 4px solid var(--blue);
-  box-shadow: 0 2px 8px rgba(0, 114, 206, 0.25);
+  box-shadow: 0 2px 8px rgba(54, 67, 186, 0.25);
   cursor: grab;
 }
 
@@ -4051,7 +4026,7 @@ input[type='range']::-moz-range-thumb {
   width: 420px;
   height: 420px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 114, 206, 0.12), transparent 70%);
+  background: radial-gradient(circle, rgba(54, 67, 186, 0.12), transparent 70%);
   left: 50%;
   top: 52%;
   transform: translate(-50%, -50%);
@@ -4078,7 +4053,7 @@ input[type='range']::-moz-range-thumb {
 }
 
 .bike-stage .stage-status .live-indicator {
-  background: rgba(0, 114, 206, 0.25);
+  background: rgba(54, 67, 186, 0.25);
 }
 
 .bike-discipline {
@@ -4340,7 +4315,9 @@ input[type='range']::-moz-range-thumb {
 }
 
 .chat-brand {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 5px;
   font-size: 7.5px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -4712,7 +4689,7 @@ input[type='range']::-moz-range-thumb {
   width: 650px;
   height: 650px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 114, 206, 0.26), transparent 66%);
+  background: radial-gradient(circle, rgba(54, 67, 186, 0.26), transparent 66%);
   left: 50%;
   top: -58%;
   transform: translateX(-50%);
@@ -4998,7 +4975,7 @@ input[type='range']::-moz-range-thumb {
   position: absolute;
   width: 470px;
   height: 470px;
-  border: 1px solid rgba(0, 114, 206, 0.1);
+  border: 1px solid rgba(54, 67, 186, 0.1);
   border-radius: 50%;
   left: 50%;
   top: 48%;
@@ -5010,7 +4987,7 @@ input[type='range']::-moz-range-thumb {
   position: absolute;
   width: 310px;
   height: 310px;
-  border: 1px dashed rgba(0, 114, 206, 0.12);
+  border: 1px dashed rgba(54, 67, 186, 0.12);
   border-radius: 50%;
   left: 50%;
   top: 48%;
@@ -5107,7 +5084,7 @@ input[type='range']::-moz-range-thumb {
   right: 8%;
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--blue), transparent);
-  box-shadow: 0 0 20px rgba(0, 114, 206, 0.5);
+  box-shadow: 0 0 20px rgba(54, 67, 186, 0.5);
   animation: big-scan 2.2s ease-in-out infinite;
 }
 
@@ -5390,7 +5367,7 @@ input[type='range']::-moz-range-thumb {
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  box-shadow: 0 5px 14px rgba(0, 114, 206, 0.08);
+  box-shadow: 0 5px 14px rgba(54, 67, 186, 0.08);
 }
 
 .smart-scan-card > span:nth-child(2) {
@@ -6248,7 +6225,7 @@ input[type='range']::-moz-range-thumb {
   position: absolute;
   width: 460px;
   height: 460px;
-  border: 1px solid rgba(0, 114, 206, 0.11);
+  border: 1px solid rgba(54, 67, 186, 0.11);
   border-radius: 50%;
   left: 50%;
   top: 49%;
@@ -6827,7 +6804,7 @@ input[type='range']::-moz-range-thumb {
   width: 600px;
   height: 600px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 114, 206, 0.13), transparent 65%);
+  background: radial-gradient(circle, rgba(54, 67, 186, 0.13), transparent 65%);
   left: 35%;
   top: -30%;
   pointer-events: none;
@@ -7069,7 +7046,7 @@ input[type='range']::-moz-range-thumb {
   width: 460px;
   height: 460px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 114, 206, 0.13), transparent 68%);
+  background: radial-gradient(circle, rgba(54, 67, 186, 0.13), transparent 68%);
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
@@ -7092,7 +7069,7 @@ input[type='range']::-moz-range-thumb {
 }
 
 .bikefit-visual .stage-status .live-indicator {
-  background: rgba(0, 114, 206, 0.22);
+  background: rgba(54, 67, 186, 0.22);
 }
 
 .fit-callout {
@@ -7764,7 +7741,7 @@ input[type='range']::-moz-range-thumb {
 
 .products-search:focus-within {
   border-color: #9dc8e9;
-  box-shadow: 0 0 0 4px rgba(0, 114, 206, 0.08);
+  box-shadow: 0 0 0 4px rgba(54, 67, 186, 0.08);
 }
 
 .products-search input {
@@ -8200,7 +8177,7 @@ input[type='range']::-moz-range-thumb {
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  box-shadow: 0 5px 14px rgba(0, 114, 206, 0.12);
+  box-shadow: 0 5px 14px rgba(54, 67, 186, 0.12);
 }
 
 .products-twin-tip > div:nth-child(2) strong {
@@ -8834,7 +8811,9 @@ input[type='range']::-moz-range-thumb {
 }
 
 .message-brand {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 5px;
   margin-bottom: 5px;
   font-size: 7px;
   font-weight: 800;
@@ -9104,7 +9083,7 @@ input[type='range']::-moz-range-thumb {
 
 .stylist-input-wrap:focus-within {
   border-color: #8fc2e9;
-  box-shadow: 0 0 0 4px rgba(0, 114, 206, 0.07);
+  box-shadow: 0 0 0 4px rgba(54, 67, 186, 0.07);
 }
 
 .stylist-input-wrap textarea {
@@ -10761,7 +10740,7 @@ input[type='range']::-moz-range-thumb {
 
 .edit-profile-form input:focus {
   border-color: #8fc2e9;
-  box-shadow: 0 0 0 3px rgba(0, 114, 206, 0.07);
+  box-shadow: 0 0 0 3px rgba(54, 67, 186, 0.07);
 }
 
 .edit-profile-modal > .btn {
@@ -11552,15 +11531,12 @@ input[type='range']::-moz-range-thumb {
     gap: 12px;
   }
 
-  .brand-mark {
-    width: 23px;
-    height: 27px;
-    transform: scale(0.92);
-    transform-origin: left center;
+  .brand-logo {
+    height: 19px;
   }
 
-  .brand-decathlon {
-    font-size: 9.5px;
+  .brand-divider {
+    height: 18px;
   }
 
   .brand-smart {
@@ -12279,20 +12255,22 @@ input[type='range']::-moz-range-thumb {
     display: none;
   }
 
-  .brand-wordmark {
-    line-height: 0.95;
+  .brand {
+    gap: 8px;
   }
 
-  .brand-decathlon {
-    font-size: 8.5px;
-    letter-spacing: 0.13em;
+  .brand-logo {
+    height: 16px;
+  }
+
+  .brand-divider {
+    height: 15px;
   }
 
   .brand-smart {
     font-size: 8px;
     letter-spacing: 0.14em;
     gap: 4px;
-    margin-top: 3px;
   }
 
   .header-actions {
@@ -12874,3 +12852,71 @@ input[type='range']::-moz-range-thumb {
 /* END CHUNK 6 */
 
 
+
+/* Official Decathlon mark in stylist labels and policy modal */
+.brand-orbit {
+  height: 10px;
+  width: auto;
+  color: var(--blue);
+  flex: 0 0 auto;
+}
+
+.policy-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--muted-dark);
+}
+
+.policy-logo {
+  height: 16px;
+  width: auto;
+  color: var(--blue);
+}
+
+
+/* Fit preview: body switch */
+.stage-view-toggle {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+
+/* Realistic twin: loading state + drag hint */
+.avatar-scene.is-loading::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  border: 2px solid rgba(54, 67, 186, 0.18);
+  border-top-color: var(--blue);
+  animation: twin-spin 0.9s linear infinite;
+}
+
+@keyframes twin-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-scene.is-loading::after { animation: none; }
+}
+
+.tryon-drag-hint {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  z-index: 5;
+  margin: 0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8592a3;
+}

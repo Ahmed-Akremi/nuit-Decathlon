@@ -22,6 +22,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { useStore } from '../store'
+import DecathlonLogo from '../components/DecathlonLogo'
 import { categories, getBikeFit, products, stylistPrompts } from '../data'
 import {
   Button,
@@ -35,8 +36,8 @@ import {
 import { AvatarCanvas, BikeCanvas, TwinOrb } from '../components/ThreeScenes'
 
 const heroSwatches = [
-  { name: 'Midnight', top: '#101828', bottom: '#0072CE' },
-  { name: 'Racing Blue', top: '#0072CE', bottom: '#101828' },
+  { name: 'Midnight', top: '#101828', bottom: '#3643BA' },
+  { name: 'Racing Blue', top: '#3643BA', bottom: '#101828' },
   { name: 'Optic White', top: '#E8EDF3', bottom: '#101828' },
 ]
 
@@ -220,7 +221,7 @@ function HowItWorks() {
                   <div className="tryon-illustration">
                     <span className="garment-shirt"><Shirt size={42} /></span>
                     <span className="garment-tag tag-a">M</span>
-                    <span className="garment-tag tag-b">#0072CE</span>
+                    <span className="garment-tag tag-b">#3643BA</span>
                     <span className="garment-pulse" />
                   </div>
                 )}
@@ -280,18 +281,29 @@ function CategorySection() {
 
 function TryOnShowcase() {
   const { twin } = useStore()
+  const [bodyType, setBodyType] = useState('male')
   const [topStyle, setTopStyle] = useState('tee')
   const [topColor, setTopColor] = useState('#101828')
-  const [bottomColor, setBottomColor] = useState('#0072CE')
-  const palette = ['#101828', '#0072CE', '#E8EDF3', '#477A63', '#B0475A']
-
-  const appearance = {
-    ...twin,
-    topStyle,
-    topColor,
-    bottomColor,
-    bottomStyle: 'shorts',
+  const [bottomColor, setBottomColor] = useState('#3643BA')
+  const isFemale = bodyType === 'female'
+  const palette = ['#101828', '#3643BA', '#E8EDF3', '#477A63', '#B0475A']
+  const garmentNames = {
+    tee: 'CoreTech Training Tee',
+    jacket: 'AeroShell Cycling Jacket',
+    dress: 'FlowMove Halter Dress',
   }
+  const garmentName = garmentNames[topStyle] || garmentNames.tee
+  const chooseBody = (next) => {
+    setBodyType(next)
+    if (next === 'female') {
+      setTopStyle('dress')
+      setTopColor('#101828')
+    } else if (topStyle === 'dress') {
+      setTopStyle('tee')
+    }
+  }
+
+  const appearance = { ...twin, bodyType, topStyle, topColor, bottomColor, bottomStyle: 'shorts' }
 
   return (
     <section className="tryon-showcase-section">
@@ -301,8 +313,8 @@ function TryOnShowcase() {
             <Eyebrow>VIRTUAL TRY-ON STUDIO</Eyebrow>
             <h2>See it on <em>you.</em><br />Not on a model.</h2>
             <p>
-              Your twin wears every piece before you buy. Switch colours, compare fits and see how
-              fabric moves on your proportions — all in real time.
+              Your twin is a realistic 3D body built at your proportions. Switch layers and colours and
+              see how each piece sits on you — all in real time.
             </p>
             <div className="tryon-features">
               <div><span><Ruler size={16} /></span><p><strong>True-to-body fit</strong> based on your measurements</p></div>
@@ -315,6 +327,9 @@ function TryOnShowcase() {
                 <div className="segmented small">
                   <button className={topStyle === 'tee' ? 'is-active' : ''} onClick={() => setTopStyle('tee')}>Tee</button>
                   <button className={topStyle === 'jacket' ? 'is-active' : ''} onClick={() => setTopStyle('jacket')}>Jacket</button>
+                  {isFemale && (
+                    <button className={topStyle === 'dress' ? 'is-active' : ''} onClick={() => setTopStyle('dress')}>Dress</button>
+                  )}
                 </div>
               </div>
               <div className="inline-control-group">
@@ -340,31 +355,41 @@ function TryOnShowcase() {
           <div className="tryon-stage">
             <div className="tryon-stage-top">
               <span className="stage-status dark"><span className="live-indicator"><span /></span> FIT PREVIEW</span>
-              <span className="stage-size">SIZE M / {topStyle === 'tee' ? 'CORE TECH TEE' : 'AEROSHELL JACKET'}</span>
+              <div className="segmented small stage-view-toggle" role="radiogroup" aria-label="Twin body">
+                <button role="radio" aria-checked={!isFemale} className={!isFemale ? 'is-active' : ''} onClick={() => chooseBody('male')}>Man</button>
+                <button role="radio" aria-checked={isFemale} className={isFemale ? 'is-active' : ''} onClick={() => chooseBody('female')}>Woman</button>
+              </div>
             </div>
-            <AvatarCanvas appearance={appearance} label="Virtual try-on of a performance top on your digital twin" />
+            <AvatarCanvas
+              appearance={appearance}
+              view="stage"
+              realistic
+              label={`Realistic 3D ${isFemale ? 'female' : 'male'} digital twin wearing the ${garmentName}`}
+            />
             <div className="tryon-stage-caption">
               <div>
                 <span className="mini-label">ON YOUR TWIN</span>
-                <strong>{topStyle === 'tee' ? 'CoreTech Training Tee' : 'AeroShell Cycling Jacket'}</strong>
+                <strong>{garmentName}</strong>
               </div>
               <div className="tryon-stage-right">
                 <span className="match-score"><span className="match-dot" /> 96% match</span>
                 <span>Size M</span>
               </div>
             </div>
-            <div className="tryon-color-dock">
-              <span>Bottom</span>
-              {['#0072CE', '#101828', '#C8D0DA'].map((color) => (
-                <button
-                  key={color}
-                  className={`stage-swatch ${bottomColor === color ? 'is-active' : ''}`}
-                  style={{ '--swatch': color }}
-                  onClick={() => setBottomColor(color)}
-                  aria-label={`Preview bottom colour ${color}`}
-                />
-              ))}
-            </div>
+            {topStyle !== 'dress' && (
+              <div className="tryon-color-dock">
+                <span>Bottom</span>
+                {['#3643BA', '#101828', '#C8D0DA'].map((color) => (
+                  <button
+                    key={color}
+                    className={`stage-swatch ${bottomColor === color ? 'is-active' : ''}`}
+                    style={{ '--swatch': color }}
+                    onClick={() => setBottomColor(color)}
+                    aria-label={`Preview bottom colour ${color}`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -490,7 +515,7 @@ function StylistShowcase() {
                 I'm running a wet 10K on Saturday. What should I wear?
               </div>
               <div className="chat-bubble assistant">
-                <span className="chat-brand">SMART STYLIST</span>
+                <span className="chat-brand"><DecathlonLogo markOnly className="brand-orbit" title="Decathlon" />SMART STYLIST</span>
                 I'd keep it light and weather-ready. Here's a three-piece kit that matches your
                 neutral stride and size M twin.
               </div>

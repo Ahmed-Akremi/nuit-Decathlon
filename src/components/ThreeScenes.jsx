@@ -1,12 +1,16 @@
 import React, { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import { applyHumanAppearance, buildHuman } from './HumanAvatar'
+import { applyRealisticAppearance, createRealisticHuman } from './RealisticAvatar'
 
 const defaultAppearance = {
+  bodyType: 'male',
   topStyle: 'tee',
   topColor: '#101828',
   bottomStyle: 'shorts',
-  bottomColor: '#0072CE',
+  bottomColor: '#3643BA',
   shoeColor: '#F5F7FA',
+  sockColor: '#F7F7FF',
   height: 178,
   weight: 72,
   chest: 96,
@@ -14,7 +18,8 @@ const defaultAppearance = {
 
 function disposeScene(scene, renderer) {
   scene.traverse((object) => {
-    if (object.geometry) object.geometry.dispose()
+    if (object.userData.shared) return
+    if (object.geometry && !object.geometry.userData.shared) object.geometry.dispose()
     if (object.material) {
       const materials = Array.isArray(object.material) ? object.material : [object.material]
       materials.forEach((material) => {
@@ -43,289 +48,19 @@ function addTube(parent, start, end, radius, material, radialSegments = 12) {
   return mesh
 }
 
-function buildAvatar() {
+function disposeObject(object) {
+  object.traverse((child) => {
+    if (child.userData.shared) return
+    if (child.geometry && !child.geometry.userData.shared) child.geometry.dispose()
+    if (child.material) {
+      const materials = Array.isArray(child.material) ? child.material : [child.material]
+      materials.forEach((material) => material.dispose())
+    }
+  })
+}
+
+function buildStage() {
   const group = new THREE.Group()
-  const body = new THREE.Group()
-  group.add(body)
-
-  const skin = new THREE.MeshPhysicalMaterial({
-    color: '#b9917b',
-    roughness: 0.56,
-    metalness: 0.05,
-    clearcoat: 0.18,
-    clearcoatRoughness: 0.8,
-  })
-  const skinDark = new THREE.MeshStandardMaterial({ color: '#8f6a56', roughness: 0.62 })
-  const topMaterial = new THREE.MeshStandardMaterial({
-    color: defaultAppearance.topColor,
-    roughness: 0.58,
-    metalness: 0.08,
-  })
-  const bottomMaterial = new THREE.MeshStandardMaterial({
-    color: defaultAppearance.bottomColor,
-    roughness: 0.52,
-    metalness: 0.08,
-  })
-  const shoeMaterial = new THREE.MeshPhysicalMaterial({
-    color: defaultAppearance.shoeColor,
-    roughness: 0.42,
-    metalness: 0.06,
-    clearcoat: 0.35,
-  })
-  const soleMaterial = new THREE.MeshStandardMaterial({ color: '#c8d1dd', roughness: 0.7 })
-  const accentMaterial = new THREE.MeshStandardMaterial({
-    color: '#64b5ff',
-    emissive: '#0072ce',
-    emissiveIntensity: 0.55,
-    roughness: 0.32,
-  })
-
-  const pantsGroup = new THREE.Group()
-  const shortsGroup = new THREE.Group()
-  const leggingsGroup = new THREE.Group()
-  pantsGroup.add(shortsGroup, leggingsGroup)
-
-  // Torso — a softly tailored digital mannequin.
-  const torsoProfile = [
-    [0.255, 1.7],
-    [0.38, 1.77],
-    [0.36, 1.9],
-    [0.31, 2.02],
-    [0.34, 2.17],
-    [0.43, 2.31],
-    [0.48, 2.4],
-    [0.45, 2.48],
-    [0.31, 2.54],
-    [0.2, 2.56],
-  ].map(([x, y]) => new THREE.Vector2(x, y))
-  const torso = new THREE.Mesh(new THREE.LatheGeometry(torsoProfile, 40), skin)
-  torso.scale.z = 0.64
-  torso.castShadow = true
-  torso.receiveShadow = true
-  body.add(torso)
-
-  const pelvis = new THREE.Mesh(new THREE.SphereGeometry(0.37, 32, 24), skin)
-  pelvis.scale.set(1.16, 0.74, 0.72)
-  pelvis.position.y = 1.73
-  pelvis.castShadow = true
-  body.add(pelvis)
-
-  const crewNeck = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.022, 8, 32), topMaterial)
-  crewNeck.rotation.x = Math.PI / 2
-  crewNeck.position.set(0, 2.54, 0)
-  body.add(crewNeck)
-
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.145, 0.26, 24), skin)
-  neck.position.y = 2.62
-  neck.castShadow = true
-  body.add(neck)
-
-  const head = new THREE.Group()
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.245, 40, 28), skin)
-  skull.scale.set(0.9, 1.14, 0.91)
-  skull.castShadow = true
-  head.add(skull)
-  const jaw = new THREE.Mesh(new THREE.SphereGeometry(0.165, 32, 20), skin)
-  jaw.scale.set(1.0, 0.78, 0.85)
-  jaw.position.set(0, -0.17, 0.045)
-  head.add(jaw)
-  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.044, 0.09, 12), skin)
-  nose.rotation.x = Math.PI / 2
-  nose.position.set(0, -0.02, 0.235)
-  head.add(nose)
-  const earGeometry = new THREE.SphereGeometry(0.055, 16, 12)
-  const earL = new THREE.Mesh(earGeometry, skinDark)
-  earL.scale.set(0.45, 1, 0.7)
-  earL.position.set(-0.225, -0.015, 0)
-  const earR = earL.clone()
-  earR.position.x = 0.225
-  head.add(earL, earR)
-  const scanBand = new THREE.Mesh(new THREE.TorusGeometry(0.225, 0.007, 6, 48, Math.PI * 1.25), accentMaterial)
-  scanBand.rotation.set(Math.PI / 2, 0, -Math.PI * 0.12)
-  scanBand.position.set(0, 0.065, 0)
-  head.add(scanBand)
-  head.position.y = 2.91
-  head.rotation.x = -0.035
-  body.add(head)
-
-  // Shirt — modeled slightly over the torso for a clean digital fitting layer.
-  const shirtProfile = [
-    [0.305, 1.88],
-    [0.335, 1.98],
-    [0.36, 2.12],
-    [0.44, 2.29],
-    [0.5, 2.4],
-    [0.46, 2.49],
-    [0.285, 2.555],
-  ].map(([x, y]) => new THREE.Vector2(x, y))
-  const shirt = new THREE.Mesh(new THREE.LatheGeometry(shirtProfile, 40), topMaterial)
-  shirt.scale.z = 0.655
-  shirt.castShadow = true
-  shirt.receiveShadow = true
-  body.add(shirt)
-
-  const shirtZip = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.54, 0.008), new THREE.MeshStandardMaterial({ color: '#5a6b81', roughness: 0.4 }))
-  shirtZip.position.set(0, 2.18, 0.215)
-  shirtZip.visible = false
-  body.add(shirtZip)
-
-  const hem = new THREE.Mesh(new THREE.TorusGeometry(0.298, 0.017, 8, 40), bottomMaterial)
-  hem.rotation.x = Math.PI / 2
-  hem.geometry.scale(1, 0.66, 1)
-  hem.position.y = 1.89
-  body.add(hem)
-
-  // Shoulders and limbs.
-  const shoulderL = new THREE.Mesh(new THREE.SphereGeometry(0.155, 24, 18), skin)
-  shoulderL.scale.set(1.15, 0.9, 0.95)
-  shoulderL.position.set(-0.49, 2.4, 0)
-  const shoulderR = shoulderL.clone()
-  shoulderR.position.x = 0.49
-  body.add(shoulderL, shoulderR)
-
-  const sleevesShort = new THREE.Group()
-  const sleevesLong = new THREE.Group()
-  body.add(sleevesShort, sleevesLong)
-
-  const arms = []
-  const legs = []
-  const shoes = []
-
-  function makeArm(side) {
-    const armRoot = new THREE.Group()
-    armRoot.position.set(side * 0.5, 2.39, 0)
-    armRoot.rotation.z = side * -0.11
-    armRoot.rotation.x = -0.035
-
-    const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.3, 8, 14), skin)
-    upper.position.y = -0.245
-    upper.castShadow = true
-    armRoot.add(upper)
-
-    const shortSleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.105, 0.18, 8, 16), topMaterial)
-    shortSleeve.position.y = -0.13
-    shortSleeve.castShadow = true
-    sleevesShort.add(shortSleeve)
-    shortSleeve.position.x = side * 0.5
-    shortSleeve.position.y = 2.28
-    shortSleeve.position.z = 0
-    shortSleeve.rotation.z = side * -0.11
-
-    const longSleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.095, 0.5, 8, 16), topMaterial)
-    longSleeve.position.x = side * 0.5
-    longSleeve.position.y = 2.15
-    longSleeve.rotation.z = side * -0.11
-    longSleeve.castShadow = true
-    sleevesLong.add(longSleeve)
-
-    const elbow = new THREE.Group()
-    elbow.position.y = -0.5
-    elbow.rotation.x = -0.08
-    armRoot.add(elbow)
-
-    const forearm = new THREE.Mesh(new THREE.CapsuleGeometry(0.073, 0.27, 8, 14), skin)
-    forearm.position.y = -0.22
-    forearm.castShadow = true
-    elbow.add(forearm)
-
-    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.09, 18, 14), skinDark)
-    hand.scale.set(0.85, 1.15, 0.62)
-    hand.position.y = -0.43
-    hand.castShadow = true
-    elbow.add(hand)
-
-    body.add(armRoot)
-    arms.push({ root: armRoot, elbow })
-  }
-
-  function makeLeg(side) {
-    const hip = new THREE.Group()
-    hip.position.set(side * 0.195, 1.72, 0)
-    hip.rotation.z = side * -0.015
-    body.add(hip)
-
-    const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.135, 0.4, 10, 18), skin)
-    thigh.position.y = -0.31
-    thigh.castShadow = true
-    hip.add(thigh)
-
-    const thighShorts = new THREE.Mesh(new THREE.CylinderGeometry(0.157, 0.148, 0.3, 20, 1, true), bottomMaterial)
-    thighShorts.position.y = -0.17
-    thighShorts.castShadow = true
-    shortsGroup.add(thighShorts)
-    thighShorts.position.x = side * 0.195
-    thighShorts.position.z = 0
-    thighShorts.position.y = 1.55
-
-    const thighLeggings = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.115, 0.67, 20, 1, true), bottomMaterial)
-    thighLeggings.position.set(side * 0.195, 1.32, 0)
-    thighLeggings.castShadow = true
-    leggingsGroup.add(thighLeggings)
-
-    const knee = new THREE.Group()
-    knee.position.y = -0.64
-    hip.add(knee)
-
-    const calf = new THREE.Mesh(new THREE.CapsuleGeometry(0.095, 0.37, 8, 16), skin)
-    calf.position.y = -0.24
-    calf.castShadow = true
-    knee.add(calf)
-
-    const calfLegging = new THREE.Mesh(new THREE.CylinderGeometry(0.108, 0.075, 0.42, 18, 1, true), bottomMaterial)
-    calfLegging.position.set(side * 0.195, 0.63, 0)
-    calfLegging.castShadow = true
-    leggingsGroup.add(calfLegging)
-
-    const ankle = new THREE.Group()
-    ankle.position.y = -0.5
-    knee.add(ankle)
-
-    const shoe = new THREE.Group()
-    const shoeBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.092, 0.18, 8, 16), shoeMaterial)
-    shoeBody.rotation.x = Math.PI / 2
-    shoeBody.scale.set(1.05, 1, 1.35)
-    shoeBody.position.set(0, -0.03, 0.1)
-    shoeBody.castShadow = true
-    shoe.add(shoeBody)
-    const sole = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.045, 0.36), soleMaterial)
-    sole.position.set(0, -0.105, 0.09)
-    sole.castShadow = true
-    shoe.add(sole)
-    const heelTab = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.03, 0.12), accentMaterial)
-    heelTab.position.set(0, 0.02, -0.04)
-    shoe.add(heelTab)
-    shoe.position.set(side * 0.195, 0.15, 0)
-    body.add(shoe)
-    shoes.push(shoe)
-
-    legs.push({ hip, knee, ankle })
-  }
-
-  makeArm(-1)
-  makeArm(1)
-  makeLeg(-1)
-  makeLeg(1)
-  body.add(pantsGroup)
-
-  const shortsWaist = new THREE.Mesh(new THREE.CylinderGeometry(0.392, 0.38, 0.2, 32, 1, true), bottomMaterial)
-  shortsWaist.scale.z = 0.7
-  shortsWaist.position.y = 1.82
-  shortsWaist.castShadow = true
-  shortsGroup.add(shortsWaist)
-
-  const leggingsWaist = new THREE.Mesh(new THREE.CylinderGeometry(0.385, 0.35, 0.34, 32, 1, true), bottomMaterial)
-  leggingsWaist.scale.z = 0.7
-  leggingsWaist.position.y = 1.76
-  leggingsWaist.castShadow = true
-  leggingsGroup.add(leggingsWaist)
-
-  // Waistband accent.
-  const waistband = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.012, 6, 40), accentMaterial)
-  waistband.rotation.x = Math.PI / 2
-  waistband.geometry.scale(1, 0.7, 1)
-  waistband.position.y = 1.91
-  body.add(waistband)
-
   // Platform + holographic scan details.
   const platform = new THREE.Mesh(
     new THREE.CylinderGeometry(1.18, 1.22, 0.075, 64),
@@ -337,7 +72,7 @@ function buildAvatar() {
 
   const platformRing = new THREE.Mesh(
     new THREE.TorusGeometry(1.19, 0.012, 8, 80),
-    new THREE.MeshBasicMaterial({ color: '#0072ce', transparent: true, opacity: 0.55 }),
+    new THREE.MeshBasicMaterial({ color: '#3643ba', transparent: true, opacity: 0.55 }),
   )
   platformRing.rotation.x = Math.PI / 2
   platformRing.position.y = 0.025
@@ -345,7 +80,7 @@ function buildAvatar() {
 
   const orbitRing = new THREE.Mesh(
     new THREE.TorusGeometry(1.42, 0.006, 6, 96),
-    new THREE.MeshBasicMaterial({ color: '#0072ce', transparent: true, opacity: 0.22 }),
+    new THREE.MeshBasicMaterial({ color: '#3643ba', transparent: true, opacity: 0.22 }),
   )
   orbitRing.rotation.x = Math.PI / 2
   orbitRing.position.y = 0.03
@@ -357,7 +92,7 @@ function buildAvatar() {
     const radius = 1.38 + Math.sin(i * 5.3) * 0.1
     const dot = new THREE.Mesh(
       new THREE.SphereGeometry(0.009, 6, 6),
-      new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? '#64b5ff' : '#93a4b8' }),
+      new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? '#7f8bff' : '#93a4b8' }),
     )
     dot.position.set(Math.cos(angle) * radius, 0.035, Math.sin(angle) * radius)
     group.add(dot)
@@ -375,53 +110,28 @@ function buildAvatar() {
   particlesGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
   const particles = new THREE.Points(
     particlesGeometry,
-    new THREE.PointsMaterial({ color: '#8fc8f4', size: 0.018, transparent: true, opacity: 0.5 }),
+    new THREE.PointsMaterial({ color: '#a3aaeb', size: 0.018, transparent: true, opacity: 0.5 }),
   )
   group.add(particles)
 
-  return {
-    group,
-    body,
-    head,
-    arms,
-    legs,
-    shoes,
-    platformRing,
-    orbitRing,
-    dots,
-    particles,
-    materials: { skin, skinDark, topMaterial, bottomMaterial, shoeMaterial, soleMaterial, accentMaterial },
-    clothing: { sleevesShort, sleevesLong, shortsGroup, leggingsGroup, shirtZip, shirt },
-  }
+  return { group, platformRing, orbitRing, dots, particles }
 }
 
-export function AvatarCanvas({ appearance = defaultAppearance, className = '', label = 'Interactive 3D digital twin' }) {
+// Camera framings: "default" leaves room for the platform; "stage" lifts the
+// figure so the feet stay clear of the caption overlay in compact try-on panels.
+const AVATAR_VIEWS = {
+  default: { fov: 32, position: [0.55, 1.85, 6.7], target: [0, 1.5, 0] },
+  stage: { fov: 32, position: [0.6, 1.55, 7.9], target: [0, 1.28, 0] },
+}
+
+export function AvatarCanvas({ appearance = defaultAppearance, className = '', label = 'Interactive 3D digital twin', view = 'default', realistic = false }) {
   const containerRef = useRef(null)
   const appearanceRef = useRef(appearance)
   const avatarRef = useRef(null)
 
   useEffect(() => {
     appearanceRef.current = appearance
-    const avatar = avatarRef.current
-    if (!avatar) return
-    const { materials, clothing } = avatar
-    materials.topMaterial.color.set(appearance.topColor || defaultAppearance.topColor)
-    materials.bottomMaterial.color.set(appearance.bottomColor || defaultAppearance.bottomColor)
-    materials.shoeMaterial.color.set(appearance.shoeColor || defaultAppearance.shoeColor)
-    const topStyle = appearance.topStyle || 'tee'
-    clothing.sleevesShort.visible = topStyle === 'tee'
-    clothing.sleevesLong.visible = topStyle === 'jacket'
-    clothing.shirtZip.visible = topStyle === 'jacket'
-    const bottomStyle = appearance.bottomStyle || 'shorts'
-    clothing.shortsGroup.visible = bottomStyle === 'shorts'
-    clothing.leggingsGroup.visible = bottomStyle === 'leggings'
-    const heightScale = Math.max(0.88, Math.min(1.1, (appearance.height || 178) / 178))
-    const widthScale = Math.max(
-      0.94,
-      Math.min(1.12, 1 + ((appearance.weight || 72) - 72) * 0.0025 + ((appearance.chest || 96) - 96) * 0.0015),
-    )
-    avatar.body.scale.set(widthScale, heightScale, widthScale)
-    avatar.group.position.y = 0
+    avatarRef.current?.setAppearance(appearance)
   }, [appearance])
 
   useEffect(() => {
@@ -431,10 +141,11 @@ export function AvatarCanvas({ appearance = defaultAppearance, className = '', l
     let height = container.clientHeight
     if (!width || !height) return
 
+    const framing = AVATAR_VIEWS[view] || AVATAR_VIEWS.default
     const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100)
-    camera.position.set(0.55, 1.87, 6.55)
-    camera.lookAt(0, 1.5, 0)
+    const camera = new THREE.PerspectiveCamera(framing.fov, width / height, 0.1, 100)
+    camera.position.set(...framing.position)
+    camera.lookAt(...framing.target)
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
@@ -460,6 +171,7 @@ export function AvatarCanvas({ appearance = defaultAppearance, className = '', l
     key.shadow.camera.top = 4
     key.shadow.camera.bottom = -1
     key.shadow.bias = -0.0005
+    key.shadow.normalBias = 0.02
     scene.add(key)
 
     const rim = new THREE.DirectionalLight('#66b8ff', 2.9)
@@ -470,21 +182,62 @@ export function AvatarCanvas({ appearance = defaultAppearance, className = '', l
     fill.position.set(-1, 1.2, 3)
     scene.add(fill)
 
-    const avatar = buildAvatar()
-    scene.add(avatar.group)
-    avatarRef.current = avatar
+    // Turntable = platform + figure, rotated together.
+    const turntable = new THREE.Group()
+    scene.add(turntable)
+    const stage = buildStage()
+    turntable.add(stage.group)
 
-    const { materials, clothing } = avatar
-    materials.topMaterial.color.set(appearanceRef.current.topColor || defaultAppearance.topColor)
-    materials.bottomMaterial.color.set(appearanceRef.current.bottomColor || defaultAppearance.bottomColor)
-    materials.shoeMaterial.color.set(appearanceRef.current.shoeColor || defaultAppearance.shoeColor)
-    const topStyle = appearanceRef.current.topStyle || 'tee'
-    clothing.sleevesShort.visible = topStyle === 'tee'
-    clothing.sleevesLong.visible = topStyle === 'jacket'
-    clothing.shirtZip.visible = topStyle === 'jacket'
-    const bottomStyle = appearanceRef.current.bottomStyle || 'shorts'
-    clothing.shortsGroup.visible = bottomStyle === 'shorts'
-    clothing.leggingsGroup.visible = bottomStyle === 'leggings'
+    let disposed = false
+    const avatar = {
+      human: null,
+      wanted: null,
+      swap(human) {
+        if (this.human) {
+          turntable.remove(this.human.root)
+          this.human.mixer?.stopAllAction()
+          disposeObject(this.human.root)
+        }
+        this.human = human
+        turntable.add(human.root)
+      },
+      apply(next) {
+        if (!this.human) return
+        if (this.human.realistic) applyRealisticAppearance(this.human, next)
+        else applyHumanAppearance(this.human, next, defaultAppearance)
+      },
+      setAppearance(next) {
+        const bodyType = next.bodyType === 'female' ? 'female' : 'male'
+        const key = `${realistic ? 'real' : 'gen'}-${bodyType}`
+        if (this.wanted !== key) {
+          this.wanted = key
+          if (realistic) {
+            container.classList.add('is-loading')
+            createRealisticHuman(bodyType)
+              .then((human) => {
+                if (disposed || this.wanted !== key) return
+                this.swap(human)
+                this.apply(appearanceRef.current)
+              })
+              .catch((error) => {
+                // Fall back to the generated mannequin if the model cannot load.
+                console.warn('Realistic twin unavailable, using the generated mannequin.', error)
+                if (disposed || this.wanted !== key) return
+                this.swap(buildHuman(bodyType))
+                this.apply(appearanceRef.current)
+              })
+              .finally(() => {
+                if (!disposed && this.wanted === key) container.classList.remove('is-loading')
+              })
+          } else {
+            this.swap(buildHuman(bodyType))
+          }
+        }
+        this.apply(next)
+      },
+    }
+    avatar.setAppearance(appearanceRef.current)
+    avatarRef.current = avatar
 
     const state = {
       baseRotation: 0.05,
@@ -542,20 +295,26 @@ export function AvatarCanvas({ appearance = defaultAppearance, className = '', l
     const animate = () => {
       frame = requestAnimationFrame(animate)
       if (!state.visible) return
-      const t = clock.getElapsedTime()
+      const delta = clock.getDelta()
+      const t = clock.elapsedTime
       const idleRotation = Math.sin(t * 0.22) * 0.08
-      avatar.group.rotation.y += (state.targetRotation + idleRotation - avatar.group.rotation.y) * 0.045
-      avatar.group.rotation.x += (state.pointerY * 0.018 - avatar.group.rotation.x) * 0.04
-      avatar.body.position.y = Math.sin(t * 1.25) * 0.009
-      avatar.head.rotation.y = state.pointerX * 0.07 + Math.sin(t * 0.5) * 0.035
-      avatar.arms[0].root.rotation.z = 0.11 + Math.sin(t * 0.9) * 0.018
-      avatar.arms[1].root.rotation.z = -0.11 - Math.sin(t * 0.9 + 0.8) * 0.018
-      avatar.arms[0].elbow.rotation.x = -0.08 + Math.sin(t * 0.8) * 0.02
-      avatar.arms[1].elbow.rotation.x = -0.08 + Math.sin(t * 0.8 + 1) * 0.02
-      avatar.platformRing.material.opacity = 0.42 + Math.sin(t * 1.4) * 0.12
-      avatar.orbitRing.rotation.z = t * 0.1
-      avatar.particles.rotation.y = t * 0.018
-      avatar.dots.forEach((dot, i) => {
+      const human = avatar.human
+      turntable.rotation.y += (state.targetRotation + idleRotation - turntable.rotation.y) * 0.045
+      turntable.rotation.x += (state.pointerY * 0.018 - turntable.rotation.x) * 0.04
+      if (human?.mixer) human.mixer.update(delta)
+      if (human && !human.realistic) {
+        human.body.position.y = Math.sin(t * 1.25) * 0.009
+        human.head.rotation.y = state.pointerX * 0.07 + Math.sin(t * 0.5) * 0.035
+        human.arms.forEach(({ root, elbow, side, spread }, i) => {
+          // Breathing sway, always outward from the body.
+          root.rotation.z = side * (spread + Math.sin(t * 0.9 + i * 0.8) * 0.015)
+          elbow.rotation.x = -0.12 + Math.sin(t * 0.8 + i) * 0.02
+        })
+      }
+      stage.platformRing.material.opacity = 0.42 + Math.sin(t * 1.4) * 0.12
+      stage.orbitRing.rotation.z = t * 0.1
+      stage.particles.rotation.y = t * 0.018
+      stage.dots.forEach((dot, i) => {
         dot.position.y = 0.035 + Math.sin(t * 1.2 + i * 0.7) * 0.012
       })
       renderer.render(scene, camera)
@@ -571,11 +330,12 @@ export function AvatarCanvas({ appearance = defaultAppearance, className = '', l
       container.removeEventListener('pointerup', onPointerUp)
       container.removeEventListener('pointercancel', onPointerUp)
       container.removeEventListener('pointerleave', onPointerUp)
+      disposed = true
       avatarRef.current = null
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement)
       disposeScene(scene, renderer)
     }
-  }, [])
+  }, [view, realistic])
 
   return (
     <div
@@ -591,7 +351,7 @@ export function AvatarCanvas({ appearance = defaultAppearance, className = '', l
 function buildBike() {
   const group = new THREE.Group()
   const frameMaterial = new THREE.MeshPhysicalMaterial({
-    color: '#0072ce',
+    color: '#3643ba',
     roughness: 0.26,
     metalness: 0.56,
     clearcoat: 0.75,
@@ -601,8 +361,8 @@ function buildBike() {
   const rubber = new THREE.MeshStandardMaterial({ color: '#0b0f17', roughness: 0.86, metalness: 0.02 })
   const alloy = new THREE.MeshStandardMaterial({ color: '#b8c2d0', roughness: 0.3, metalness: 0.88 })
   const white = new THREE.MeshStandardMaterial({ color: '#f6f9fd', roughness: 0.4, metalness: 0.2 })
-  const accent = new THREE.MeshStandardMaterial({ color: '#65c6ff', emissive: '#0072ce', emissiveIntensity: 1.1 })
-  const shadowMat = new THREE.MeshBasicMaterial({ color: '#0072ce', transparent: true, opacity: 0.08 })
+  const accent = new THREE.MeshStandardMaterial({ color: '#65c6ff', emissive: '#3643ba', emissiveIntensity: 1.1 })
+  const shadowMat = new THREE.MeshBasicMaterial({ color: '#3643ba', transparent: true, opacity: 0.08 })
 
   const R = 0.69
   const rear = [-1.46, 0.71, 0]
@@ -739,7 +499,7 @@ function buildBike() {
   return { group, wheelGroups, halo, accentLines, materials: { frameMaterial } }
 }
 
-export function BikeCanvas({ className = '', accent = '#0072CE', label = 'Interactive 3D road bike' }) {
+export function BikeCanvas({ className = '', accent = '#3643BA', label = 'Interactive 3D road bike' }) {
   const containerRef = useRef(null)
   const bikeRef = useRef(null)
 

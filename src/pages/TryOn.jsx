@@ -25,7 +25,7 @@ const topOptions = [
     price: 34.99,
     colors: [
       { name: 'Midnight', hex: '#101828' },
-      { name: 'Racing Blue', hex: '#0072CE' },
+      { name: 'Racing Blue', hex: '#3643BA' },
       { name: 'Optic White', hex: '#E8EDF3' },
     ],
   },
@@ -37,7 +37,7 @@ const topOptions = [
     price: 119.99,
     colors: [
       { name: 'Midnight', hex: '#101828' },
-      { name: 'Racing Blue', hex: '#0072CE' },
+      { name: 'Racing Blue', hex: '#3643BA' },
       { name: 'Signal', hex: '#E05B45' },
     ],
   },
@@ -52,7 +52,7 @@ const bottomOptions = [
     price: 44.99,
     colors: [
       { name: 'Midnight', hex: '#101828' },
-      { name: 'Racing Blue', hex: '#0072CE' },
+      { name: 'Racing Blue', hex: '#3643BA' },
       { name: 'Arctic', hex: '#C8D0DA' },
     ],
   },
@@ -64,7 +64,7 @@ const bottomOptions = [
     price: 59.99,
     colors: [
       { name: 'Midnight', hex: '#101828' },
-      { name: 'Racing Blue', hex: '#0072CE' },
+      { name: 'Racing Blue', hex: '#3643BA' },
       { name: 'Mulberry', hex: '#5D3041' },
     ],
   },
@@ -89,7 +89,7 @@ const shoeOptions = [
     price: 149.99,
     colors: [
       { name: 'Cloud', hex: '#F0F3F7' },
-      { name: 'Racing Blue', hex: '#0072CE' },
+      { name: 'Racing Blue', hex: '#3643BA' },
       { name: 'Ice', hex: '#B8D7EF' },
     ],
   },
@@ -101,7 +101,7 @@ const shoeOptions = [
     colors: [
       { name: 'Arctic', hex: '#F0F3F7' },
       { name: 'Midnight', hex: '#101828' },
-      { name: 'Racing Blue', hex: '#0072CE' },
+      { name: 'Racing Blue', hex: '#3643BA' },
     ],
   },
 ]

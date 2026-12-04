@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
+import DecathlonLogo from './DecathlonLogo'
 import {
   ArrowLeft,
   ArrowRight,
@@ -40,15 +41,9 @@ const navLinks = [
 function Logo({ onClick }) {
   return (
     <Link to="/" className="brand" onClick={onClick} aria-label="Decathlon Smart Twin home">
-      <span className="brand-mark" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </span>
-      <span className="brand-wordmark">
-        <span className="brand-decathlon">DECATHLON</span>
-        <span className="brand-smart">SMART<span>TWIN</span></span>
-      </span>
+      <DecathlonLogo className="brand-logo" title="Decathlon" />
+      <span className="brand-divider" aria-hidden="true" />
+      <span className="brand-smart">SMART<span>TWIN</span></span>
     </Link>
   )
 }
@@ -253,7 +248,7 @@ export function Footer() {
       <Modal open={Boolean(policy)} onClose={() => setPolicy(null)} className="policy-modal" labelledBy="policy-title">
         {policy && (
           <>
-            <span className="eyebrow">DECATHLON SMART TWIN</span>
+            <span className="policy-brand"><DecathlonLogo className="policy-logo" title="Decathlon" /><span>SMART TWIN</span></span>
             <h2 id="policy-title">{policy.title}</h2>
             <p>{policy.content}</p>
             <Button onClick={() => setPolicy(null)} variant="dark">Close</Button>
