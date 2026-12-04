@@ -2,3 +2,6 @@
 .shots/*.png
 .vite/
 node_modules/
+
+.vercel
+.env*

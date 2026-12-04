@@ -3,7 +3,8 @@
 Une boutique Decathlon qui s'adapte à **votre corps** (jumeau numérique 3D), à **votre niveau**
 (débutant / expert) et à **vos besoins d'accès** (lecture épurée, contraste, synthèse vocale…).
 
-- **Site en ligne :** _à compléter après déploiement_ (ex. `https://<projet>.vercel.app`)
+- **Site en ligne :** https://nuit-decathlon.vercel.app
+  (API Rust : https://nuit-decathlon.vercel.app/api/health)
 - **Code source :** https://github.com/Ahmed-Akremi/nuit-Decathlon
 
 ---
