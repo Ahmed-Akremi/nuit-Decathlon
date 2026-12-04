@@ -1,189 +1,182 @@
 import React, { useMemo, useState } from 'react'
 import {
+  Activity,
   ArrowRight,
   ArrowUpRight,
+  Bike,
   Check,
+  Eye,
+  Footprints,
   Heart,
+  Info,
+  Layers,
+  Move3d,
+  Pause,
+  Play,
   RefreshCcw,
   Ruler,
   Share2,
+  Shirt,
   ShoppingBag,
   Sparkles,
   Wind,
 } from 'lucide-react'
 import { useStore } from '../store'
-import { getRecommendedSize, products } from '../data'
+import { products } from '../data'
+import {
+  analyzeGarment,
+  fitOptions,
+  garmentCategories,
+  garments,
+  sizeOrder,
+} from '../garments'
 import { AvatarCanvas } from '../components/ThreeScenes'
 import { Button, Eyebrow, Modal } from '../components/UI'
 
-const topOptions = [
-  {
-    id: 'tee',
-    productId: 'coretech-tee',
-    name: 'CoreTech Tee',
-    label: 'Breathable tee',
-    price: 34.99,
-    colors: [
-      { name: 'Midnight', hex: '#101828' },
-      { name: 'Racing Blue', hex: '#0072CE' },
-      { name: 'Optic White', hex: '#E8EDF3' },
-    ],
-  },
-  {
-    id: 'jacket',
-    productId: 'aeroshell-jacket',
-    name: 'AeroShell Jacket',
-    label: 'Packable shell',
-    price: 119.99,
-    colors: [
-      { name: 'Midnight', hex: '#101828' },
-      { name: 'Racing Blue', hex: '#0072CE' },
-      { name: 'Signal', hex: '#E05B45' },
-    ],
-  },
+const categoryIcons = { Shirt, Wind, Activity, Footprints, Bike, Layers }
+
+const viewOptions = [
+  { id: 'front', label: 'Front', rotation: 0 },
+  { id: 'three-quarter', label: '3/4', rotation: 0.7 },
+  { id: 'side', label: 'Side', rotation: Math.PI / 2 },
+  { id: 'back', label: 'Back', rotation: Math.PI },
 ]
 
-const bottomOptions = [
-  {
-    id: 'shorts',
-    productId: 'aerosplit-shorts',
-    name: 'AeroSplit Shorts',
-    label: '5" running short',
-    price: 44.99,
-    colors: [
-      { name: 'Midnight', hex: '#101828' },
-      { name: 'Racing Blue', hex: '#0072CE' },
-      { name: 'Arctic', hex: '#C8D0DA' },
-    ],
-  },
-  {
-    id: 'leggings',
-    productId: 'flexform-tights',
-    name: 'FlexForm Tights',
-    label: '7/8 training tight',
-    price: 59.99,
-    colors: [
-      { name: 'Midnight', hex: '#101828' },
-      { name: 'Racing Blue', hex: '#0072CE' },
-      { name: 'Mulberry', hex: '#5D3041' },
-    ],
-  },
-]
-
-const shoeOptions = [
-  {
-    id: 'aerorun-pro',
-    name: 'AeroRun Pro 2',
-    label: 'Road running',
-    price: 129.99,
-    colors: [
-      { name: 'Cloud', hex: '#F0F3F7' },
-      { name: 'Signal', hex: '#D84A3A' },
-      { name: 'Midnight', hex: '#101828' },
-    ],
-  },
-  {
-    id: 'cloudstride-elite',
-    name: 'CloudStride Elite',
-    label: 'Max cushion',
-    price: 149.99,
-    colors: [
-      { name: 'Cloud', hex: '#F0F3F7' },
-      { name: 'Racing Blue', hex: '#0072CE' },
-      { name: 'Ice', hex: '#B8D7EF' },
-    ],
-  },
-  {
-    id: 'velocity-knit',
-    name: 'Velocity Knit',
-    label: 'Everyday trainer',
-    price: 89.99,
-    colors: [
-      { name: 'Arctic', hex: '#F0F3F7' },
-      { name: 'Midnight', hex: '#101828' },
-      { name: 'Racing Blue', hex: '#0072CE' },
-    ],
-  },
-]
-
-function OptionCard({ option, selected, onClick }) {
-  return (
-    <button className={`wear-option ${selected ? 'is-active' : ''}`} onClick={onClick}>
-      <span className="wear-option-visual">
-        {option.id === 'jacket' ? <span className="wear-icon jacket-icon" /> : option.id === 'leggings' ? <span className="wear-icon tights-icon" /> : option.id === 'shorts' ? <span className="wear-icon shorts-icon" /> : <span className="wear-icon tee-icon" />}
-      </span>
-      <span className="wear-option-copy">
-        <strong>{option.name}</strong>
-        <small>{option.label}</small>
-      </span>
-      <span className="wear-option-price">${option.price}</span>
-      {selected && <span className="wear-option-check"><Check size={10} /></span>}
-    </button>
+function defaultGarmentFor(look) {
+  const byId = garments.find((garment) => garment.id === look.garmentId)
+  if (byId) return byId
+  const byTop = garments.find(
+    (garment) => garment.kind === 'top' && garment.avatar.top === look.topStyle,
   )
+  return byTop || garments[0]
+}
+
+function garmentCategoryLabel(categoryId) {
+  return garmentCategories.find((category) => category.id === categoryId)?.label || 'Clothing'
+}
+
+function signed(value) {
+  return value > 0 ? `+${value}` : `${value}`
+}
+
+function statusText(analysis, recommendedSize) {
+  if (analysis.size === recommendedSize) return 'Recommended'
+  return analysis.statusLabel
 }
 
 export default function TryOn() {
-  const { twin, look, setLook, addManyToCart, addToCart, saveLook, notify, navigate, savedLooks, setQuickViewId } = useStore()
-  const [tab, setTab] = useState('top')
+  const {
+    twin,
+    look,
+    setLook,
+    addToCart,
+    saveLook,
+    notify,
+    navigate,
+    savedLooks,
+  } = useStore()
+
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false)
   const [savedFlash, setSavedFlash] = useState(false)
+  const [view, setView] = useState('front')
+  const [viewRotation, setViewRotation] = useState(0)
+  const [viewKey, setViewKey] = useState(0)
+  const [autoRotate, setAutoRotate] = useState(false)
 
-  const top = topOptions.find((o) => o.id === look.topStyle) || topOptions[0]
-  const bottom = bottomOptions.find((o) => o.id === look.bottomStyle) || bottomOptions[0]
-  const shoe = shoeOptions.find((o) => o.id === look.shoeProduct) || shoeOptions[0]
-  const topColor = top.colors.find((c) => c.hex === look.topColor) || top.colors[0]
-  const bottomColor = bottom.colors.find((c) => c.hex === look.bottomColor) || bottom.colors[0]
-  const shoeColor = shoe.colors.find((c) => c.hex === look.shoeColor) || shoe.colors[0]
-  const recommendedSize = getRecommendedSize(twin, 'top')
-  const recommendedBottom = getRecommendedSize(twin, 'bottom')
-  const total = top.price + bottom.price + shoe.price
+  const activeGarment = useMemo(() => defaultGarmentFor(look), [look])
+  const selectedCategory = garmentCategories.find(
+    (category) => category.id === activeGarment.category,
+  )
+  const categoryGarments = garments.filter(
+    (garment) => garment.category === activeGarment.category,
+  )
+  const preferredFit = look.preferredFit || 'Regular'
+  const size = sizeOrder.includes(look.size) ? look.size : 'M'
+
+  const colorSource =
+    activeGarment.avatar.bottom && !activeGarment.avatar.top
+      ? look.bottomColor
+      : look.topColor
+  const selectedColor =
+    activeGarment.colors.find((color) => color.hex === colorSource) ||
+    activeGarment.colors[0]
+
+  const analysis = useMemo(
+    () => analyzeGarment(activeGarment, twin, size, preferredFit),
+    [activeGarment, twin, size, preferredFit],
+  )
+
+  const sizeIndex = sizeOrder.indexOf(size)
+  const recommendedIndex = sizeOrder.indexOf(analysis.recommendedSize)
+  const sizeScale = Math.min(
+    1.1,
+    Math.max(0.94, 1 + (sizeIndex - recommendedIndex) * 0.022),
+  )
 
   const appearance = useMemo(
     () => ({
       ...twin,
-      topStyle: top.id,
-      topColor: topColor.hex,
-      bottomStyle: bottom.id,
-      bottomColor: bottomColor.hex,
-      shoeColor: shoeColor.hex,
+      topStyle: activeGarment.avatar.top || look.topStyle || 'tee',
+      bottomStyle: activeGarment.avatar.bottom || look.bottomStyle || 'shorts',
+      topColor: activeGarment.avatar.top ? selectedColor.hex : look.topColor,
+      bottomColor: activeGarment.avatar.bottom ? selectedColor.hex : look.bottomColor,
+      shoeColor: look.shoeColor,
+      topGarmentScale: activeGarment.avatar.top ? sizeScale : 1,
+      bottomGarmentScale: activeGarment.avatar.bottom ? sizeScale : 1,
     }),
-    [twin, top, bottom, topColor, bottomColor, shoeColor],
+    [twin, activeGarment, selectedColor, look, sizeScale],
   )
 
-  const setTop = (option) => {
-    setLook({ ...look, topStyle: option.id, topColor: option.colors[0].hex })
-  }
-  const setBottom = (option) => {
-    setLook({ ...look, bottomStyle: option.id, bottomColor: option.colors[0].hex })
-  }
-  const setShoe = (option) => {
-    setLook({ ...look, shoeProduct: option.id, shoeColor: option.colors[0].hex })
-  }
-
-  const addJustSelected = () => {
-    if (tab === 'shoes') {
-      const shoeProduct = products.find((p) => p.id === shoe.id)
-      addToCart(shoeProduct, { size: '10', color: shoeColor.name })
-      return
-    }
-    if (tab === 'bottom') {
-      const bottomProduct = products.find((p) => p.id === bottom.productId)
-      addToCart(bottomProduct, { size: recommendedBottom, color: bottomColor.name })
-      return
-    }
-    const topProduct = products.find((p) => p.id === top.productId)
-    addToCart(topProduct, { size: look.size, color: topColor.name })
+  const selectGarment = (garment) => {
+    setLook((previous) => ({
+      ...previous,
+      garmentId: garment.id,
+      garmentName: garment.name,
+      garmentCategory: garment.category,
+      garmentType: garment.typeLabel,
+      topStyle: garment.avatar.top || previous.topStyle,
+      bottomStyle: garment.avatar.bottom || previous.bottomStyle,
+      topColor: garment.avatar.top ? garment.colors[0].hex : previous.topColor,
+      bottomColor: garment.avatar.bottom
+        ? garment.colors[0].hex
+        : previous.bottomColor,
+    }))
   }
 
-  const addLook = () => {
-    const topProduct = products.find((p) => p.id === top.productId)
-    const bottomProduct = products.find((p) => p.id === bottom.productId)
-    const shoeProduct = products.find((p) => p.id === shoe.id)
-    addManyToCart([
-      { product: topProduct, size: recommendedSize, color: topColor.name },
-      { product: bottomProduct, size: recommendedBottom, color: bottomColor.name },
-      { product: shoeProduct, size: '10', color: shoeColor.name },
-    ])
+  const selectSize = (nextSize) => {
+    setLook((previous) => ({ ...previous, size: nextSize }))
+  }
+
+  const selectFit = (nextFit) => {
+    setLook((previous) => ({ ...previous, preferredFit: nextFit }))
+  }
+
+  const chooseColor = (hex) => {
+    setLook((previous) => ({
+      ...previous,
+      topColor: activeGarment.avatar.top ? hex : previous.topColor,
+      bottomColor: activeGarment.avatar.bottom ? hex : previous.bottomColor,
+    }))
+  }
+
+  const addToBag = () => {
+    const product = products.find((item) => item.id === activeGarment.id)
+    if (!product) return
+    addToCart(product, { size, color: selectedColor.name })
+  }
+
+  const saveCurrentLook = () => {
+    saveLook({
+      ...look,
+      garmentId: activeGarment.id,
+      garmentName: activeGarment.name,
+      garmentCategory: activeGarment.category,
+      garmentType: activeGarment.typeLabel,
+      preferredFit,
+      size,
+    })
+    setSavedFlash(true)
+    window.setTimeout(() => setSavedFlash(false), 2200)
   }
 
   const shareLook = async () => {
@@ -195,265 +188,664 @@ export default function TryOn() {
     }
   }
 
+  const setViewTo = (option) => {
+    setView(option.id)
+    setViewRotation(option.rotation)
+    setViewKey((key) => key + 1)
+    setAutoRotate(false)
+  }
+
+  const resetView = () => {
+    setView('front')
+    setViewRotation(0)
+    setViewKey((key) => key + 1)
+    setAutoRotate(false)
+  }
+
+  const selected = analysis.selected
+  const chart = activeGarment.chart[size]
+  const isSet = activeGarment.kind === 'set'
+
+  const dimensionRows = []
+  if (chart.top) {
+    dimensionRows.push({
+      label: isSet ? 'Top chest' : 'Chest',
+      value: chart.top.chest,
+      body: twin.chest,
+      unit: 'cm',
+    })
+    dimensionRows.push({
+      label: isSet ? 'Top waist' : 'Waist',
+      value: chart.top.waist,
+      body: twin.waist,
+      unit: 'cm',
+    })
+    dimensionRows.push({
+      label: isSet ? 'Top length' : 'Length',
+      value: chart.top.length,
+      unit: 'cm',
+    })
+    dimensionRows.push({
+      label: isSet ? 'Top sleeve' : 'Sleeve',
+      value: chart.top.sleeve,
+      unit: 'cm',
+    })
+  }
+  if (chart.bottom) {
+    dimensionRows.push({
+      label: isSet ? 'Bottom waist' : 'Waist',
+      value: chart.bottom.waist,
+      body: twin.waist,
+      unit: 'cm',
+    })
+    dimensionRows.push({
+      label: isSet ? 'Bottom hips' : 'Hips',
+      value: chart.bottom.hips,
+      body: twin.hips,
+      unit: 'cm',
+    })
+    dimensionRows.push({
+      label: isSet ? 'Bottom inseam' : 'Inseam',
+      value: chart.bottom.inseam,
+      body: twin.inseam,
+      unit: 'cm',
+    })
+    if (!activeGarment.shortInseam) {
+      dimensionRows.push({
+        label: isSet ? 'Bottom outseam' : 'Outseam',
+        value: chart.bottom.outseam,
+        unit: 'cm',
+      })
+    }
+  }
+
+  const compareMax = Math.max(
+    analysis.compareBody,
+    ...analysis.analyses.map((item) => item.compareValue),
+  ) * 1.04
+  const bodyPosition = (analysis.compareBody / compareMax) * 100
+
+  const tightText = analysis.tightSizes.length
+    ? analysis.tightSizes
+        .map(
+          (item) =>
+            `${item.size} (${signed(item.primaryEase)} cm ${item.primaryLabel})`,
+        )
+        .join(' · ')
+    : 'None across XS–XXL at this preference'
+  const looseText = analysis.looseSizes.length
+    ? analysis.looseSizes
+        .map(
+          (item) =>
+            `${item.size} (${signed(item.primaryEase)} cm ${item.primaryLabel})`,
+        )
+        .join(' · ')
+    : 'None across XS–XXL at this preference'
+
+  const guideHeaders =
+    activeGarment.kind === 'top'
+      ? ['Size', 'Chest', 'Waist', 'Length', 'Sleeve']
+      : activeGarment.kind === 'bottom'
+        ? ['Size', 'Waist', 'Hips', 'Inseam', 'Outseam']
+        : ['Size', 'Top chest', 'Top length', 'Bottom waist', 'Bottom inseam']
+
+  const guideRows = sizeOrder.map((guideSize) => {
+    const dims = activeGarment.chart[guideSize]
+    if (activeGarment.kind === 'top') {
+      return [guideSize, dims.top.chest, dims.top.waist, dims.top.length, dims.top.sleeve]
+    }
+    if (activeGarment.kind === 'bottom') {
+      return [guideSize, dims.bottom.waist, dims.bottom.hips, dims.bottom.inseam, dims.bottom.outseam]
+    }
+    return [guideSize, dims.top.chest, dims.top.length, dims.bottom.waist, dims.bottom.inseam]
+  })
+
   return (
-    <main className="tryon-page">
-      <section className="page-hero tryon-page-hero">
-        <div className="container page-hero-inner">
-          <div>
-            <Eyebrow>VIRTUAL TRY-ON / FIT STUDIO</Eyebrow>
-            <h1>The fitting room,<br /><em>reimagined.</em></h1>
+    <main className="vto-page">
+      <section className="vto-hero">
+        <div className="container vto-hero-inner">
+          <div className="vto-hero-copy">
+            <Eyebrow>VIRTUAL TRY-ON / 3D FITTING ROOM</Eyebrow>
+            <h1>Virtual Try-On.</h1>
+            <p>
+              Try sample garments on your 3D twin, compare real garment
+              dimensions and see an estimated fit before you choose a size.
+            </p>
           </div>
-          <div className="page-hero-side">
-            <p>Try on the latest kit on your exact body. Change the cut, colour and size — then add the full look to your bag.</p>
-            <span className="hero-inline-badge"><span className="online-dot" /> Live on your twin · {twin.height} cm</span>
+          <div className="vto-hero-meta">
+            <span className="vto-live">
+              <span className="online-dot" /> Twin connected
+            </span>
+            <strong>
+              {twin.height} cm · chest {twin.chest} · waist {twin.waist}
+            </strong>
+            <button onClick={() => navigate('/twin')}>
+              Edit measurements <ArrowUpRight size={13} />
+            </button>
+            <small>
+              The 3D avatar is a visual simulation. Fit results are estimates,
+              not a validated prediction.
+            </small>
           </div>
         </div>
       </section>
 
-      <div className="container tryon-layout">
-        <aside className="tryon-controls">
-          <div className="studio-panel-head">
+      <div className="container vto-shell">
+        <aside className="vto-panel vto-selector">
+          <div className="vto-panel-head">
             <div>
-              <span className="eyebrow">BUILD YOUR LOOK</span>
-              <h2>Look 01</h2>
+              <span className="eyebrow">01 / SELECT GARMENT</span>
+              <h2>Build the try-on.</h2>
             </div>
-            <span className="look-count">1 / 3</span>
-          </div>
-          <div className="wear-tabs">
-            {[
-              ['top', 'Tops'],
-              ['bottom', 'Bottoms'],
-              ['shoes', 'Shoes'],
-            ].map(([id, label]) => (
-              <button key={id} className={tab === id ? 'is-active' : ''} onClick={() => setTab(id)}>{label}</button>
-            ))}
-          </div>
-          <div className="wear-options">
-            {tab === 'top' && topOptions.map((option) => (
-              <OptionCard key={option.id} option={option} selected={top.id === option.id} onClick={() => setTop(option)} />
-            ))}
-            {tab === 'bottom' && bottomOptions.map((option) => (
-              <OptionCard key={option.id} option={option} selected={bottom.id === option.id} onClick={() => setBottom(option)} />
-            ))}
-            {tab === 'shoes' && shoeOptions.map((option) => (
-              <OptionCard key={option.id} option={option} selected={shoe.id === option.id} onClick={() => setShoe(option)} />
-            ))}
+            <span className="vto-count">{garments.length} pieces</span>
           </div>
 
-          {tab === 'top' && (
-            <div className="control-block">
-              <div className="option-label"><span>Colour</span><strong>{topColor.name}</strong></div>
-              <div className="swatch-row large">
-                {top.colors.map((color) => (
-                  <button
-                    key={color.hex}
-                    className={`swatch ${topColor.hex === color.hex ? 'is-active' : ''}`}
-                    style={{ '--swatch': color.hex }}
-                    onClick={() => setLook({ ...look, topColor: color.hex })}
-                    aria-label={`Top colour ${color.name}`}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-          {tab === 'bottom' && (
-            <div className="control-block">
-              <div className="option-label"><span>Colour</span><strong>{bottomColor.name}</strong></div>
-              <div className="swatch-row large">
-                {bottom.colors.map((color) => (
-                  <button
-                    key={color.hex}
-                    className={`swatch ${bottomColor.hex === color.hex ? 'is-active' : ''}`}
-                    style={{ '--swatch': color.hex }}
-                    onClick={() => setLook({ ...look, bottomColor: color.hex })}
-                    aria-label={`Bottom colour ${color.name}`}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-          {tab === 'shoes' && (
-            <div className="control-block">
-              <div className="option-label"><span>Colour</span><strong>{shoeColor.name}</strong></div>
-              <div className="swatch-row large">
-                {shoe.colors.map((color) => (
-                  <button
-                    key={color.hex}
-                    className={`swatch ${shoeColor.hex === color.hex ? 'is-active' : ''}`}
-                    style={{ '--swatch': color.hex }}
-                    onClick={() => setLook({ ...look, shoeColor: color.hex })}
-                    aria-label={`Shoe colour ${color.name}`}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="control-block">
-            <div className="option-label">
-              <span>Size</span>
-              <button className="text-link" onClick={() => setSizeGuideOpen(true)}>Size guide <ArrowUpRight size={13} /></button>
-            </div>
-            <div className="size-row">
-              {['XS', 'S', 'M', 'L', 'XL'].map((size) => (
+          <div className="vto-category-grid">
+            {garmentCategories.map((category) => {
+              const Icon = categoryIcons[category.icon] || Shirt
+              const isActive = category.id === activeGarment.category
+              return (
                 <button
-                  key={size}
-                  className={`size-chip ${look.size === size ? 'is-active' : ''}`}
-                  onClick={() => setLook({ ...look, size })}
+                  key={category.id}
+                  className={`vto-category ${isActive ? 'is-active' : ''}`}
+                  onClick={() => {
+                    const first = garments.find((garment) => garment.category === category.id)
+                    if (first) selectGarment(first)
+                  }}
+                  aria-pressed={isActive}
                 >
-                  {size}
-                  {size === recommendedSize && <span className="rec-dot" title="Recommended for your twin" />}
+                  <span className="vto-category-icon">
+                    <Icon size={16} />
+                  </span>
+                  <span>{category.label}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="vto-subhead">
+            <span>{selectedCategory?.label}</span>
+            <small>{selectedCategory?.note}</small>
+          </div>
+
+          <div className="vto-product-list">
+            {categoryGarments.map((garment) => {
+              const isActive = garment.id === activeGarment.id
+              return (
+                <button
+                  key={garment.id}
+                  className={`vto-product ${isActive ? 'is-active' : ''}`}
+                  onClick={() => selectGarment(garment)}
+                  aria-pressed={isActive}
+                >
+                  <span className="vto-product-thumb">
+                    <img src={garment.image} alt="" loading="lazy" />
+                  </span>
+                  <span className="vto-product-copy">
+                    <strong>{garment.name}</strong>
+                    <small>{garment.typeLabel}</small>
+                  </span>
+                  <span className="vto-product-price">${garment.price}</span>
+                  {isActive && (
+                    <span className="vto-product-check">
+                      <Check size={11} />
+                    </span>
+                  )}
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="vto-block">
+            <div className="vto-block-head">
+              <span>Colour</span>
+              <strong>{selectedColor.name}</strong>
+            </div>
+            <div className="vto-swatches">
+              {activeGarment.colors.map((color) => (
+                <button
+                  key={color.hex}
+                  className={`vto-swatch ${selectedColor.hex === color.hex ? 'is-active' : ''}`}
+                  style={{ '--swatch': color.hex }}
+                  onClick={() => chooseColor(color.hex)}
+                  aria-label={`${activeGarment.name} colour ${color.name}`}
+                  aria-pressed={selectedColor.hex === color.hex}
+                >
+                  <span />
                 </button>
               ))}
             </div>
-            <p className="size-recommendation"><Sparkles size={13} /> Your twin recommends <strong>{recommendedSize}</strong> for this top.</p>
           </div>
 
-          <div className="tryon-control-actions">
-            <Button onClick={() => { saveLook(); setSavedFlash(true); window.setTimeout(() => setSavedFlash(false), 2000) }} variant={savedFlash ? 'outline' : 'dark'} icon={savedFlash ? <Check size={16} /> : <Heart size={16} />}>
+          <div className="vto-block">
+            <div className="vto-block-head">
+              <span>Size</span>
+              <button className="vto-text-link" onClick={() => setSizeGuideOpen(true)}>
+                Size guide <ArrowUpRight size={12} />
+              </button>
+            </div>
+            <div className="vto-size-row">
+              {sizeOrder.map((option) => (
+                <button
+                  key={option}
+                  className={`vto-size ${size === option ? 'is-active' : ''} ${analysis.recommendedSize === option ? 'is-recommended' : ''}`}
+                  onClick={() => selectSize(option)}
+                  aria-pressed={size === option}
+                >
+                  {option}
+                  {analysis.recommendedSize === option && (
+                    <span className="vto-size-dot" title="Recommended for your twin" />
+                  )}
+                </button>
+              ))}
+            </div>
+            <p className="vto-size-hint">
+              <Sparkles size={12} /> Your twin recommends{' '}
+              <strong>{analysis.recommendedSize}</strong> for a {preferredFit.toLowerCase()} fit.
+            </p>
+          </div>
+
+          <div className="vto-block">
+            <div className="vto-block-head">
+              <span>Preferred fit</span>
+              <strong>{preferredFit} fit</strong>
+            </div>
+            <div className="vto-fit-toggle">
+              {fitOptions.map((option) => (
+                <button
+                  key={option}
+                  className={preferredFit === option ? 'is-active' : ''}
+                  onClick={() => selectFit(option)}
+                  aria-pressed={preferredFit === option}
+                >
+                  {option} fit
+                </button>
+              ))}
+            </div>
+            <p className="vto-fit-help">{analysis.target.blurb}</p>
+          </div>
+
+          <div className="vto-selector-actions">
+            <Button
+              onClick={saveCurrentLook}
+              variant={savedFlash ? 'outline' : 'dark'}
+              icon={savedFlash ? <Check size={15} /> : <Heart size={15} />}
+            >
               {savedFlash ? 'Look saved' : 'Save look'}
             </Button>
-            <button className="icon-btn bordered" onClick={shareLook} aria-label="Share this look"><Share2 size={17} /></button>
+            <button className="vto-icon-btn" onClick={shareLook} aria-label="Share this look">
+              <Share2 size={16} />
+            </button>
           </div>
-          {savedLooks.length > 0 && <p className="saved-look-note">{savedLooks.length} saved {savedLooks.length === 1 ? 'look' : 'looks'} in your profile</p>}
+          {savedLooks.length > 0 && (
+            <p className="vto-saved-note">
+              {savedLooks.length} saved {savedLooks.length === 1 ? 'look' : 'looks'} in your profile
+            </p>
+          )}
         </aside>
 
-        <div className="tryon-main-stage">
-          <div className="studio-stage">
-            <div className="studio-stage-top">
-              <span className="stage-status dark"><span className="live-indicator"><span /></span> LIVE TRY-ON</span>
-              <div className="stage-view-toggle">
-                <span className="is-active">360°</span>
-                <span>Fit view</span>
-              </div>
-            </div>
-            <div className="studio-canvas-wrap">
-              <AvatarCanvas appearance={appearance} label="3D virtual try-on of your selected outfit" />
-            </div>
-            <div className="studio-stage-side-label">DRAG TO ROTATE · PINCH TO ZOOM</div>
-            <div className="studio-floating-tag tag-shoulder"><span>Shoulder</span><strong>44 cm</strong></div>
-            <div className="studio-floating-tag tag-waist"><span>Waist</span><strong>{twin.waist} cm</strong></div>
-            <div className="studio-match-badge">
-              <span className="match-dot" />
-              <div><strong>96% fit match</strong><span>on your twin</span></div>
-            </div>
-            <div className="studio-stage-bottom">
-              <div className="studio-piece-list">
-                <span style={{ '--dot': topColor.hex }}>{top.name}</span>
-                <span style={{ '--dot': bottomColor.hex }}>{bottom.name}</span>
-                <span style={{ '--dot': shoeColor.hex }}>{shoe.name}</span>
-              </div>
-              <span className="studio-size">SIZE {look.size} / {recommendedSize === look.size ? 'IDEAL' : `TWIN SAYS ${recommendedSize}`}</span>
+        <section className="vto-stage-card">
+          <div className="vto-stage-top">
+            <span className="vto-stage-badge dark">
+              <span className="live-indicator"><span /></span> 3D PREVIEW · SAMPLE GARMENT
+            </span>
+            <div className="vto-view-switch" role="group" aria-label="Avatar view">
+              {viewOptions.map((option) => (
+                <button
+                  key={option.id}
+                  className={view === option.id ? 'is-active' : ''}
+                  onClick={() => setViewTo(option)}
+                  aria-pressed={view === option.id}
+                >
+                  {option.label}
+                </button>
+              ))}
+              <button
+                className={`vto-spin ${autoRotate ? 'is-active' : ''}`}
+                onClick={() => {
+                  setAutoRotate((value) => !value)
+                  setView('auto')
+                }}
+                aria-pressed={autoRotate}
+              >
+                {autoRotate ? <Pause size={12} /> : <Play size={12} />}
+                {autoRotate ? 'Pause' : 'Auto'}
+              </button>
             </div>
           </div>
-          <div className="tryon-stage-note">
-            <RefreshCcw size={14} /> Drag the model to see every angle
-            <span>·</span>
-            <span>Model updates instantly</span>
-          </div>
-        </div>
 
-        <aside className="fit-intelligence">
-          <div className="fit-intel-head">
-            <Eyebrow>FIT INTELLIGENCE</Eyebrow>
-            <span className="live-pill"><span className="online-dot" /> Real time</span>
+          <div className="vto-canvas-wrap">
+            <div className="vto-canvas-grid" aria-hidden="true" />
+            <AvatarCanvas
+              appearance={appearance}
+              viewRotation={viewRotation}
+              viewKey={viewKey}
+              autoRotate={autoRotate}
+              label={`3D try-on preview of ${activeGarment.name} in ${selectedColor.name}, size ${size}`}
+            />
+            <div className="vto-float vto-float-chest">
+              <span>Chest</span>
+              <strong>{twin.chest} cm</strong>
+            </div>
+            <div className="vto-float vto-float-waist">
+              <span>Waist</span>
+              <strong>{twin.waist} cm</strong>
+            </div>
+            <div className="vto-float vto-float-hips">
+              <span>Hips</span>
+              <strong>{twin.hips} cm</strong>
+            </div>
+            <div className={`vto-stage-score ${selected.status}`}>
+              <div className="vto-score-ring">
+                <strong>{selected.score}</strong>
+                <span>/100</span>
+              </div>
+              <div>
+                <strong>Estimated fit</strong>
+                <span>Size {size} · {statusText(selected, analysis.recommendedSize)}</span>
+              </div>
+            </div>
+            <div className="vto-stage-size">
+              <span>Simulated size</span>
+              <strong>{size}</strong>
+            </div>
           </div>
-          <div className="fit-score-block">
-            <div className="score-ring-large"><strong>97</strong><span>/100</span></div>
-            <div><strong>Excellent match</strong><p>Tuned to your chest, shoulder and movement profile.</p></div>
+
+          <div className="vto-stage-tools">
+            <span><Move3d size={14} /> Drag to rotate</span>
+            <span>·</span>
+            <span><Eye size={14} /> 360° inspection</span>
+            <button onClick={resetView}><RefreshCcw size={13} /> Reset view</button>
           </div>
-          <div className="fit-bars">
+
+          <div className="vto-stage-footer">
             <div>
-              <div><span>Shoulder fit</span><strong>98%</strong></div>
-              <div className="fit-bar"><span style={{ width: '98%' }} /></div>
+              <span>{garmentCategoryLabel(activeGarment.category)} / {activeGarment.typeLabel}</span>
+              <strong>{activeGarment.name}</strong>
+              <small>{selectedColor.name} · Size {size} · {analysis.selected.comfortScore}/100 estimated comfort</small>
+            </div>
+            <button onClick={addToBag} className="vto-stage-add">
+              <ShoppingBag size={15} /> Add to bag
+            </button>
+          </div>
+
+          <p className="vto-stage-note">
+            <Info size={13} /> The garment drape is a visual 3D sample. Fit scores
+            come from sample garment dimensions plus your saved measurements — they
+            are estimates, not a validated fit prediction.
+          </p>
+        </section>
+
+        <aside className="vto-panel vto-details">
+          <div className="vto-detail-head">
+            <div className="vto-detail-thumb">
+              <img src={activeGarment.image} alt={activeGarment.name} />
             </div>
             <div>
-              <div><span>Chest room</span><strong>96%</strong></div>
-              <div className="fit-bar"><span style={{ width: '96%' }} /></div>
+              <span className="vto-kicker">
+                {garmentCategoryLabel(activeGarment.category)} / {activeGarment.typeLabel}
+              </span>
+              <h2>{activeGarment.name}</h2>
+              <div className="vto-detail-meta">
+                <span>★ {activeGarment.rating} ({activeGarment.reviews})</span>
+                <strong>${activeGarment.price}</strong>
+              </div>
+            </div>
+          </div>
+          <p className="vto-detail-copy">{activeGarment.description}</p>
+          <div className="vto-feature-list">
+            {activeGarment.features.slice(0, 3).map((feature) => (
+              <span key={feature}><Check size={11} /> {feature}</span>
+            ))}
+          </div>
+
+          <div className="vto-rec-card">
+            <div className="vto-rec-size">
+              <span>Recommended size</span>
+              <strong>{analysis.recommendedSize}</strong>
+              <small>{analysis.best.score}/100 estimate</small>
+            </div>
+            <div className="vto-rec-copy">
+              <span className="vto-estimate-pill">Estimate</span>
+              <h3>{preferredFit} fit</h3>
+              <p>
+                Closest match for {analysis.compareLabel.toLowerCase()} ease and
+                length across XS–XXL.
+              </p>
+              <small>
+                Uses chest {twin.chest}, waist {twin.waist}, hips {twin.hips},
+                inseam {twin.inseam} cm.
+              </small>
+            </div>
+          </div>
+
+          <div className="vto-block vto-block-flush">
+            <div className="vto-block-head">
+              <span>Smart fit analysis</span>
+              <span className="vto-estimate-pill">Selected size {size}</span>
+            </div>
+            <div className="vto-analysis-list">
+              <div className="vto-analysis-row">
+                <span>Recommended size</span>
+                <strong>{analysis.recommendedSize}</strong>
+                <small>{analysis.best.score}/100 fit score</small>
+              </div>
+              <div className="vto-analysis-row">
+                <span>Potentially too tight</span>
+                <strong className={analysis.tightSizes.length ? 'is-warn' : ''}>
+                  {analysis.tightSizes.length ? `${analysis.tightSizes.length} size${analysis.tightSizes.length > 1 ? 's' : ''}` : 'None'}
+                </strong>
+                <small>{tightText}</small>
+              </div>
+              <div className="vto-analysis-row">
+                <span>Potentially too loose</span>
+                <strong className={analysis.looseSizes.length ? 'is-warn' : ''}>
+                  {analysis.looseSizes.length ? `${analysis.looseSizes.length} size${analysis.looseSizes.length > 1 ? 's' : ''}` : 'None'}
+                </strong>
+                <small>{looseText}</small>
+              </div>
+              <div className="vto-analysis-row">
+                <span>Length compatibility</span>
+                <strong>{selected.lengthInfo.shortLabel}</strong>
+                <small>{selected.lengthInfo.label}</small>
+              </div>
+              <div className="vto-analysis-row">
+                <span>Estimated comfort</span>
+                <strong>{selected.comfortScore}/100</strong>
+                <small>{selected.comfortLabel} · includes garment stretch</small>
+              </div>
+            </div>
+          </div>
+
+          <div className={`vto-selected ${selected.status}`}>
+            <div>
+              <span>Selected size</span>
+              <strong>{size}</strong>
             </div>
             <div>
-              <div><span>Length</span><strong>94%</strong></div>
-              <div className="fit-bar"><span style={{ width: '94%' }} /></div>
+              <span>Estimated fit</span>
+              <strong>{statusText(selected, analysis.recommendedSize)}</strong>
             </div>
+            <p>
+              {analysis.summary}
+              {selected.size !== analysis.recommendedSize && (
+                <> The closest match for your preference is <b>{analysis.recommendedSize}</b>.</>
+              )}
+            </p>
+          </div>
+
+          <div className="vto-block vto-block-flush">
+            <div className="vto-block-head">
+              <span>Garment dimensions</span>
+              <strong>Size {size}</strong>
+            </div>
+            <div className="vto-dimension-list">
+              {dimensionRows.map((row) => {
+                const ease = row.body ? row.value - row.body : null
+                return (
+                  <div className="vto-dimension-row" key={row.label}>
+                    <span>{row.label}</span>
+                    <strong>{row.value} {row.unit}</strong>
+                    {ease !== null ? (
+                      <em className={ease < 0 ? 'is-tight' : ''}>
+                        {signed(Math.round(ease * 10) / 10)} cm ease
+                      </em>
+                    ) : (
+                      <em>garment</em>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+            <p className="vto-dimension-note">
+              Sample garment measurements, not body measurements. Your twin:
+              chest {twin.chest}, waist {twin.waist}, hips {twin.hips}, inseam {twin.inseam} cm.
+            </p>
+          </div>
+
+          <div className="vto-block vto-block-flush">
+            <div className="vto-block-head">
+              <span>Compare sizes</span>
+              <small>{analysis.compareLabel} ease</small>
+            </div>
+            <div className="vto-compare-legend">
+              <span className="vto-legend-line" /> Your {analysis.compareLabel.toLowerCase()}
+            </div>
+            <div className="vto-compare-list">
+              {analysis.analyses.map((item) => {
+                const width = (item.compareValue / compareMax) * 100
+                return (
+                  <button
+                    key={item.size}
+                    className={`vto-compare-row ${size === item.size ? 'is-selected' : ''} ${item.status}`}
+                    onClick={() => selectSize(item.size)}
+                    aria-pressed={size === item.size}
+                    aria-label={`Compare size ${item.size}: ${statusText(item, analysis.recommendedSize)}`}
+                  >
+                    <span className="vto-compare-size">{item.size}</span>
+                    <span className="vto-compare-track">
+                      <span className={`vto-compare-fill ${item.status}`} style={{ width: `${width}%` }} />
+                      <span className="vto-compare-marker" style={{ left: `${bodyPosition}%` }} />
+                    </span>
+                    <span className={`vto-compare-result ${item.status}`}>
+                      {item.size === analysis.recommendedSize ? 'Best' : item.shortLabel}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+            <p className="vto-compare-note">
+              Tap a size to preview it. Bar length is the sample garment measurement;
+              the line is your saved measurement.
+            </p>
+          </div>
+
+          <div className="vto-detail-actions">
+            <Button onClick={addToBag} className="full-width" icon={<ShoppingBag size={16} />}>
+              Add size {size} to bag
+            </Button>
+            <Button
+              onClick={saveCurrentLook}
+              variant="outline"
+              className="full-width"
+              icon={savedFlash ? <Check size={16} /> : <Heart size={16} />}
+            >
+              {savedFlash ? 'Look saved' : 'Save this look'}
+            </Button>
+          </div>
+
+          <div className="vto-disclaimer">
+            <Info size={15} />
             <div>
-              <div><span>Freedom of movement</span><strong>99%</strong></div>
-              <div className="fit-bar"><span style={{ width: '99%' }} /></div>
+              <strong>Visual simulation, not a validated fit prediction.</strong>
+              <p>
+                This prototype uses sample 3D garments and flat garment dimensions.
+                Use the size guide or a store fitting for a physical fit check. Fit
+                guidance is based only on measurements and preferred ease — never on
+                body-shape judgments or medical criteria.
+              </p>
             </div>
           </div>
-          <div className="intel-callout">
-            <Sparkles size={17} />
-            <p><strong>Why this works:</strong> the {top.name.toLowerCase()} gives your shoulders room to rotate while the {bottom.id === 'leggings' ? 'compressive tights support' : 'split shorts allow a full stride'}. The {shoe.name} matches your neutral gait.</p>
-          </div>
-          <div className="intel-materials">
-            <div><Wind size={16} /><span>Breathability<strong>High</strong></span></div>
-            <div><Ruler size={16} /><span>Stretch<strong>4-way</strong></span></div>
-            <div><RefreshCcw size={16} /><span>Made to last<strong>Recycled</strong></span></div>
-          </div>
-          <div className="intel-total">
-            <div><span>Complete look</span><strong>${total.toFixed(2)}</strong></div>
-            <small>3 pieces · recommended sizes</small>
-          </div>
-          <Button onClick={addLook} className="full-width" icon={<ShoppingBag size={17} />}>Add look to bag</Button>
-          <Button
-            onClick={addJustSelected}
-            variant="outline"
-            className="full-width"
-          >
-            Add just the {tab === 'shoes' ? 'shoes' : tab === 'bottom' ? 'bottoms' : 'top'}
-          </Button>
-          <div className="intel-privacy"><Check size={13} /> Private fit analysis · your data stays yours</div>
-          <button className="fit-intel-link" onClick={() => navigate('/stylist')}>
-            Not quite right? Ask the AI Stylist <ArrowRight size={14} />
+
+          <button className="vto-stylist-link" onClick={() => navigate('/stylist')}>
+            Not sure between two sizes? Ask the AI Stylist <ArrowRight size={14} />
           </button>
         </aside>
       </div>
 
-      <section className="container tryon-related">
-        <div className="section-heading">
-          <div>
-            <Eyebrow>COMPLETE THE KIT</Eyebrow>
-            <h2>Goes well with your look.</h2>
-          </div>
-          <button className="text-link with-arrow" onClick={() => navigate('/products?category=running')}>Shop running <ArrowUpRight size={15} /></button>
+      <section className="container vto-how">
+        <div>
+          <Eyebrow>HOW THE ESTIMATE WORKS</Eyebrow>
+          <h2>Garment data, your measurements, a clear estimate.</h2>
         </div>
-        <div className="tryon-related-grid">
-          {['aerorun-pro', 'flexform-tights', 'aeroshell-jacket'].map((id) => {
-            const product = products.find((p) => p.id === id)
-            return (
-              <div className="related-piece" key={id}>
-                <div className="related-piece-image"><img src={product.image} alt={product.name} /></div>
-                <div>
-                  <span>{product.type}</span>
-                  <strong>{product.name}</strong>
-                  <em>${product.price}</em>
-                </div>
-                <button onClick={() => setQuickViewId(id)} aria-label={`View ${product.name}`}><ArrowUpRight size={16} /></button>
-              </div>
-            )
-          })}
+        <div className="vto-how-grid">
+          <div>
+            <span>01</span>
+            <strong>Sample garment dimensions</strong>
+            <p>Chest, waist, hips, length and inseam are stored for every size from XS to XXL.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <strong>Your saved measurements</strong>
+            <p>Your twin supplies chest, waist, hips, height and inseam to calculate garment ease.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <strong>Preferred fit, then a score</strong>
+            <p>Slim, regular or loose changes the target ease. The score is an estimate, not a guarantee.</p>
+          </div>
         </div>
       </section>
 
-      <Modal open={sizeGuideOpen} onClose={() => setSizeGuideOpen(false)} className="size-guide-modal" labelledBy="size-guide-title">
-        <Eyebrow>YOUR FIT / SIZE GUIDE</Eyebrow>
-        <h2 id="size-guide-title">Sizes, mapped to your twin.</h2>
-        <p>Your recommended sizes are based on your measurements, preferred fit and stretch of the garment.</p>
-        <div className="size-guide-table">
-          <div className="size-guide-row head"><span>Size</span><span>Chest</span><span>Waist</span><span>Hips</span></div>
-          {[
-            ['XS', '82–87', '64–71', '86–92'],
-            ['S', '88–95', '72–79', '93–99'],
-            ['M', '96–103', '80–87', '100–106'],
-            ['L', '104–111', '88–95', '107–113'],
-            ['XL', '112–121', '96–105', '114–122'],
-          ].map((row) => (
-            <div className={`size-guide-row ${row[0] === recommendedSize ? 'is-active' : ''}`} key={row[0]}>
-              <span>{row[0]} {row[0] === recommendedSize && <em>Your fit</em>}</span><span>{row[1]} cm</span><span>{row[2]} cm</span><span>{row[3]} cm</span>
+      <Modal
+        open={sizeGuideOpen}
+        onClose={() => setSizeGuideOpen(false)}
+        className="vto-size-modal"
+        labelledBy="vto-size-guide-title"
+      >
+        <Eyebrow>GARMENT DIMENSIONS / SIZE GUIDE</Eyebrow>
+        <h2 id="vto-size-guide-title">Sample measurements, side by side.</h2>
+        <p>
+          Flat garment measurements in centimetres for {activeGarment.name}. Compare
+          them with your saved measurements; these are not body measurements and the
+          table is not a validated size prediction.
+        </p>
+        <div className="vto-guide-table">
+          <div className="vto-guide-row vto-guide-head">
+            {guideHeaders.map((header) => (
+              <span key={header}>{header}</span>
+            ))}
+          </div>
+          {guideRows.map((row) => (
+            <div
+              className={`vto-guide-row ${row[0] === analysis.recommendedSize ? 'is-recommended' : ''} ${row[0] === size ? 'is-selected' : ''}`}
+              key={row[0]}
+            >
+              <span>
+                {row[0]}
+                {row[0] === analysis.recommendedSize && <em>Best</em>}
+              </span>
+              {row.slice(1).map((value, index) => (
+                <span key={`${row[0]}-${index}`}>{value} cm</span>
+              ))}
             </div>
           ))}
         </div>
-        <div className="size-guide-note"><Sparkles size={16} /><span>Your measurements: {twin.chest} cm chest, {twin.waist} cm waist, {twin.hips} cm hips.</span></div>
-        <Button variant="dark" onClick={() => setSizeGuideOpen(false)}>Back to the studio</Button>
+        <div className="vto-guide-note">
+          <Ruler size={16} />
+          <span>
+            Your twin: chest {twin.chest} cm · waist {twin.waist} cm · hips {twin.hips} cm ·
+            inseam {twin.inseam} cm · height {twin.height} cm.
+          </span>
+        </div>
+        <div className="vto-guide-actions">
+          <Button variant="dark" onClick={() => setSizeGuideOpen(false)}>
+            Back to the studio
+          </Button>
+          <Button variant="outline" onClick={() => { setSizeGuideOpen(false); navigate('/twin') }}>
+            Edit measurements
+          </Button>
+        </div>
       </Modal>
     </main>
   )

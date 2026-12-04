@@ -407,8 +407,8 @@ export default function Profile() {
                       <span className="look-label">{saved.name}</span>
                     </div>
                     <div className="look-info">
-                      <strong>{saved.topStyle === 'jacket' ? 'AeroShell Jacket' : 'CoreTech Tee'} + {saved.bottomStyle === 'leggings' ? 'FlexForm Tights' : 'AeroSplit Shorts'}</strong>
-                      <span>Size {saved.size || 'M'} · {saved.topStyle} / {saved.bottomStyle}</span>
+                      <strong>{saved.garmentName || (saved.topStyle === 'jacket' ? 'AeroShell Jacket' : 'CoreTech Tee')}</strong>
+                      <span>Size {saved.size || 'M'} · {saved.preferredFit || 'Regular'} fit{saved.garmentType ? ` · ${saved.garmentType}` : ''}</span>
                       <div>
                         <button
                           onClick={() => {

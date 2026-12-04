@@ -140,7 +140,7 @@ export default function BikeFit() {
                 <span className="stage-status dark"><span className="live-indicator"><span /></span> 3D FIT MODEL</span>
                 <span className="bike-model-label">AEROROAD 900 CF / {fit.size}</span>
               </div>
-              <BikeCanvas accent="#2596f2" label="3D road bike with a fit changing live" />
+              <BikeCanvas accent="#2596f2" saddleHeight={fit.saddle} label="3D road bike with a fit changing live" />
               <div className="fit-callout fc-saddle"><span>Saddle height</span><strong>{fit.saddle} cm</strong><small>Heel-to-pedal alignment</small></div>
               <div className="fit-callout fc-reach"><span>Reach</span><strong>{fit.reach} mm</strong><small>Comfortable arm extension</small></div>
               <div className="fit-callout fc-frame"><span>Frame</span><strong>{fit.size}</strong><small>{fit.frame} cm seat tube</small></div>

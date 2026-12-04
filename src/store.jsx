@@ -180,8 +180,8 @@ export function StoreProvider({ children }) {
     return order
   }
 
-  const saveLook = () => {
-    const entry = { ...look, id: Date.now(), name: `Look ${savedLooks.length + 1}` }
+  const saveLook = (override) => {
+    const entry = { ...look, ...(override || {}), id: Date.now(), name: `Look ${savedLooks.length + 1}` }
     setSavedLooks((current) => [entry, ...current])
     notify('Your look has been saved')
   }

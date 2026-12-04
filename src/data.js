@@ -1,3 +1,5 @@
+import { garmentProductRecords } from './garments'
+
 export const categories = [
   {
     id: 'running',
@@ -33,7 +35,7 @@ export const categories = [
   },
 ]
 
-export const products = [
+const baseProducts = [
   {
     id: 'aerorun-pro',
     name: 'AeroRun Pro 2',
@@ -133,7 +135,7 @@ export const products = [
     badge: 'Staff pick',
     colors: ['#101828', '#0072CE', '#FA5A3D'],
     colorName: 'Midnight',
-    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     description:
       'A featherweight shell that disappears into a jersey pocket and appears when the weather changes. Windproof, water-resistant and cut for the ride.',
     features: ['Windproof front panel', 'Packs into pocket', 'Reflective details', 'Ventilated back'],
@@ -175,7 +177,7 @@ export const products = [
     badge: 'Twin pick',
     colors: ['#101828', '#0072CE', '#D7E8F7'],
     colorName: 'Midnight',
-    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     description:
       'A featherlight split short with a supportive inner brief and secure phone pocket. Built for fast cadence and warm days.',
     features: ['4-way stretch shell', 'Zip phone pocket', 'Reflective trim', 'Recycled ripstop'],
@@ -316,6 +318,8 @@ export const products = [
   },
 ]
 
+export const products = [...baseProducts, ...garmentProductRecords]
+
 export const sports = [
   { id: 'running', label: 'Running', icon: 'Footprints' },
   { id: 'cycling', label: 'Cycling', icon: 'Bike' },
@@ -404,6 +408,11 @@ export const initialTwin = {
 }
 
 export const initialLook = {
+  garmentId: 'coretech-tee',
+  garmentName: 'CoreTech Training Tee',
+  garmentCategory: 'tees',
+  garmentType: 'Training T-shirt',
+  preferredFit: 'Regular',
   topStyle: 'tee',
   topColor: '#101828',
   bottomStyle: 'shorts',
