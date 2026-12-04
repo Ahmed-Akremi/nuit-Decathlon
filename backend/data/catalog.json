@@ -1,0 +1,485 @@
+{
+  "products": [
+    {
+      "id": "run-socks-ankle",
+      "name": "RunCool Ankle Socks",
+      "subtitle": "Breathable running socks — sold in packs",
+      "category": "running",
+      "type": "Socks",
+      "complexity": "simple",
+      "price": 9.99,
+      "rating": 4.7,
+      "reviews": 3812,
+      "image": "/images/socks.svg",
+      "badge": "Everyday essential",
+      "colors": [
+        "#F5F7FA",
+        "#101828",
+        "#3643BA"
+      ],
+      "colorName": "Optic White",
+      "sizes": [
+        "35-38",
+        "39-42",
+        "43-46",
+        "47-50"
+      ],
+      "description": "Thin, breathable ankle socks with a padded heel tab and a reinforced toe. Made to be worn every day and washed at 40°C hundreds of times.",
+      "features": [
+        "Anti-blister heel tab",
+        "Reinforced heel & toe",
+        "Mesh ventilation zone",
+        "Left / right anatomical"
+      ],
+      "fit": "True to shoe size",
+      "sustainability": "65% recycled polyester",
+      "match": 96,
+      "packs": [
+        {
+          "qty": 1,
+          "price": 9.99
+        },
+        {
+          "qty": 3,
+          "price": 24.99,
+          "tag": "Most chosen"
+        },
+        {
+          "qty": 5,
+          "price": 37.99,
+          "tag": "Best price / pair"
+        }
+      ],
+      "durability": {
+        "washes": 300,
+        "abrasion": 82,
+        "label": "Lab-tested: 300 washes at 40°C without holes on heel or toe."
+      },
+      "simple": {
+        "beginner": "Light socks that keep your feet dry and stop the heel from rubbing. Take the same size as your shoes.",
+        "expert": "Polyamide/elastane knit, 1.2 mm terry under the heel and forefoot, 3D-knit heel cup, flat toe seam (linking). 300-wash abrasion protocol."
+      },
+      "accessories": [
+        "aerorun-pro",
+        "aerosplit-shorts",
+        "coretech-tee"
+      ],
+      "repair": {
+        "score": 6.1,
+        "text": "Darning kit sold in store. Recycled through our textile take-back bins once worn out."
+      }
+    },
+    {
+      "id": "gravel-gr520",
+      "name": "GRVL 520 Gravel Bike",
+      "subtitle": "Aluminium gravel bike, 1×11, 45 mm tyres",
+      "category": "cycling",
+      "type": "Bikes",
+      "complexity": "technical",
+      "price": 1199,
+      "compareAt": 1349,
+      "rating": 4.8,
+      "reviews": 412,
+      "image": "/images/bike1.jpg",
+      "badge": "Workshop set-up included",
+      "colors": [
+        "#4B5D3A",
+        "#101828",
+        "#C9B79C"
+      ],
+      "colorName": "Olive",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "A versatile gravel bike to ride from your door to the forest tracks. Stable geometry, wide tyres and a simple 1× drivetrain that tolerates mud.",
+      "features": [
+        "6061 aluminium frame",
+        "Carbon fork, thru-axles",
+        "SRAM Apex 1×11",
+        "Hydraulic disc brakes",
+        "Tubeless-ready 45 mm tyres"
+      ],
+      "fit": "Endurance gravel geometry",
+      "sustainability": "Frame guaranteed for life · parts available 10 years",
+      "match": 94,
+      "geometry": {
+        "columns": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL"
+        ],
+        "riderHeight": [
+          [
+            150,
+            162
+          ],
+          [
+            162,
+            172
+          ],
+          [
+            172,
+            182
+          ],
+          [
+            182,
+            192
+          ],
+          [
+            192,
+            202
+          ]
+        ],
+        "rows": [
+          {
+            "key": "stack",
+            "label": "Stack",
+            "unit": "mm",
+            "values": [
+              548,
+              566,
+              585,
+              607,
+              630
+            ],
+            "hint": "Height of the bars: higher = more upright."
+          },
+          {
+            "key": "reach",
+            "label": "Reach",
+            "unit": "mm",
+            "values": [
+              372,
+              380,
+              389,
+              397,
+              405
+            ],
+            "hint": "Length to the bars: shorter = less stretched."
+          },
+          {
+            "key": "headAngle",
+            "label": "Head angle",
+            "unit": "°",
+            "values": [
+              70,
+              70.5,
+              71,
+              71.5,
+              71.5
+            ],
+            "hint": "Slacker = more stable on loose ground."
+          },
+          {
+            "key": "seatAngle",
+            "label": "Seat angle",
+            "unit": "°",
+            "values": [
+              74.5,
+              74,
+              73.5,
+              73.5,
+              73
+            ],
+            "hint": "Position of the saddle above the cranks."
+          },
+          {
+            "key": "chainstay",
+            "label": "Chainstay",
+            "unit": "mm",
+            "values": [
+              430,
+              430,
+              430,
+              435,
+              435
+            ],
+            "hint": "Longer = steadier, shorter = livelier."
+          },
+          {
+            "key": "standover",
+            "label": "Standover",
+            "unit": "mm",
+            "values": [
+              715,
+              748,
+              781,
+              814,
+              846
+            ],
+            "hint": "Must be below your inseam with room to spare."
+          }
+        ]
+      },
+      "components": [
+        {
+          "group": "Drivetrain",
+          "name": "SRAM Apex 1×11, 40T / 11-42",
+          "beginner": "One chainring: just one shifter to use.",
+          "expert": "40T narrow-wide, 11-42 cassette: 0.95 to 3.64 gear ratio."
+        },
+        {
+          "group": "Brakes",
+          "name": "SRAM Apex hydraulic disc, 160 mm",
+          "beginner": "Strong braking with one finger, even in the rain.",
+          "expert": "Flat-mount, 160/160 rotors, DOT 5.1 fluid."
+        },
+        {
+          "group": "Wheels",
+          "name": "Alloy 24 mm inner, tubeless ready",
+          "beginner": "Strong wheels that accept puncture-proof set-ups.",
+          "expert": "24 mm internal width, 28 h, 12×142 / 12×100 thru-axles."
+        },
+        {
+          "group": "Tyres",
+          "name": "Gravel King SK 700×45c",
+          "beginner": "Wide tyres for comfort and grip off-road.",
+          "expert": "45 mm, 120 TPI, run 2.0–2.8 bar tubeless."
+        },
+        {
+          "group": "Mounts",
+          "name": "3 bottle cages, racks, mudguards",
+          "beginner": "Room for bags and mudguards for long trips.",
+          "expert": "Triple bosses on fork legs, rack + guard eyelets, top-tube bag mount."
+        }
+      ],
+      "weight": "10.4 kg (size M)",
+      "workshop": {
+        "services": [
+          {
+            "id": "setup",
+            "name": "Set-up & bike fit",
+            "minutes": 45,
+            "price": 0
+          },
+          {
+            "id": "tubeless",
+            "name": "Tubeless conversion",
+            "minutes": 30,
+            "price": 19
+          },
+          {
+            "id": "service",
+            "name": "1-month free check-up",
+            "minutes": 30,
+            "price": 0
+          }
+        ],
+        "stores": [
+          {
+            "name": "Decathlon Paris La Défense",
+            "distanceKm": 3.2,
+            "slotsInDays": [
+              1,
+              1,
+              3,
+              4
+            ]
+          },
+          {
+            "name": "Decathlon Wagram",
+            "distanceKm": 5.9,
+            "slotsInDays": [
+              0,
+              2,
+              2,
+              5
+            ]
+          },
+          {
+            "name": "Decathlon Rosny 2",
+            "distanceKm": 14.6,
+            "slotsInDays": [
+              2,
+              6
+            ]
+          }
+        ],
+        "stock": {
+          "online": "In stock — ships in 48 h",
+          "store": "Click & collect in 2 h in 2 stores"
+        }
+      },
+      "terrains": [
+        {
+          "id": "gravel",
+          "label": "Forest gravel",
+          "pressure": "2.2 bar",
+          "text": "The 45 mm tyres float over loose stones; the slacker head angle keeps steering calm.",
+          "tone": "#9a8565"
+        },
+        {
+          "id": "road",
+          "label": "Road commute",
+          "pressure": "3.0 bar",
+          "text": "Inflate higher and it rolls like an endurance road bike — mudguards fit for winter.",
+          "tone": "#6b7686"
+        },
+        {
+          "id": "mud",
+          "label": "Wet & muddy",
+          "pressure": "1.9 bar",
+          "text": "Wide clearance (up to 50 mm) and 1× drivetrain: less mud trapped, no front derailleur to clog.",
+          "tone": "#5b4a3a"
+        },
+        {
+          "id": "bikepacking",
+          "label": "Bikepacking",
+          "pressure": "2.6 bar",
+          "text": "3 bottle cages and fork mounts: carry 3 days of gear without a backpack.",
+          "tone": "#4b5d3a"
+        }
+      ],
+      "accessories": [
+        "trail-pack-32",
+        "aeroshell-jacket",
+        "run-socks-ankle"
+      ],
+      "repair": {
+        "score": 8.7,
+        "text": "Standard parts, threaded bottom bracket, replaceable derailleur hanger. Exploded views and spare parts for 10 years."
+      },
+      "secondLifeId": "secondlife-road"
+    }
+  ],
+  "reviews": {
+    "run-socks-ankle": [
+      {
+        "id": 1,
+        "author": "Inès",
+        "rating": 5,
+        "level": "beginner",
+        "use": "running",
+        "date": "2026-11-02",
+        "helpful": 41,
+        "text": "Started running this year and no more blisters. Comfortable and they don’t slide down in the shoe."
+      },
+      {
+        "id": 2,
+        "author": "Marc",
+        "rating": 4,
+        "level": "expert",
+        "use": "running",
+        "date": "2026-10-14",
+        "helpful": 28,
+        "text": "Good for tempo runs up to half marathon. A bit thin for an ultra, but the heel tab is well placed and dries quickly."
+      },
+      {
+        "id": 3,
+        "author": "Leïla",
+        "rating": 5,
+        "level": "beginner",
+        "use": "training",
+        "date": "2026-09-27",
+        "helpful": 19,
+        "text": "I use them at the gym too. After 6 months of washing still no holes, great value with the pack of 5."
+      },
+      {
+        "id": 4,
+        "author": "Tom",
+        "rating": 3,
+        "level": "expert",
+        "use": "trail",
+        "date": "2026-08-18",
+        "helpful": 12,
+        "text": "Too thin for trail: small stones get in and the toe wore out after 400 km. Fine on road though."
+      },
+      {
+        "id": 5,
+        "author": "Sophie",
+        "rating": 5,
+        "level": "beginner",
+        "use": "walking",
+        "date": "2026-11-20",
+        "helpful": 7,
+        "text": "Soft and the size is right. I bought the white and the black packs."
+      },
+      {
+        "id": 6,
+        "author": "Yanis",
+        "rating": 2,
+        "level": "beginner",
+        "use": "running",
+        "date": "2026-07-03",
+        "helpful": 15,
+        "text": "Size 43-46 a bit tight for me at 46, the sock slipped under the heel. Take the size above if you are at the top of the range."
+      }
+    ],
+    "gravel-gr520": [
+      {
+        "id": 1,
+        "author": "Julien",
+        "rating": 5,
+        "level": "expert",
+        "use": "bikepacking",
+        "date": "2026-10-30",
+        "helpful": 54,
+        "text": "Did 3 days in the Vercors fully loaded. Geometry is stable downhill, Apex 1× gearing is enough with 40×42. Swapped the tyres to tubeless at the workshop for free puncture peace."
+      },
+      {
+        "id": 2,
+        "author": "Clara",
+        "rating": 5,
+        "level": "beginner",
+        "use": "commute",
+        "date": "2026-11-11",
+        "helpful": 33,
+        "text": "My first “real” bike. The workshop adjusted the saddle to my height, I commute 12 km a day and ride forest tracks on weekends. Very comfortable."
+      },
+      {
+        "id": 3,
+        "author": "Nico",
+        "rating": 4,
+        "level": "expert",
+        "use": "gravel",
+        "date": "2026-09-09",
+        "helpful": 26,
+        "text": "Reach is short so I put a 10 mm longer stem. Frame stiffness is good for aluminium; carbon fork takes the buzz. 10.4 kg is fair at this price."
+      },
+      {
+        "id": 4,
+        "author": "Amel",
+        "rating": 3,
+        "level": "beginner",
+        "use": "road",
+        "date": "2026-08-22",
+        "helpful": 14,
+        "text": "Heavier than my friend’s road bike on asphalt, so I’m a bit slower. But I can go anywhere and the brakes are excellent."
+      },
+      {
+        "id": 5,
+        "author": "Paul",
+        "rating": 5,
+        "level": "expert",
+        "use": "mud",
+        "date": "2026-11-25",
+        "helpful": 21,
+        "text": "Raced a muddy winter gravel event: lots of clearance, no front derailleur to clog. Bearings still smooth after cleaning."
+      },
+      {
+        "id": 6,
+        "author": "Hugo",
+        "rating": 2,
+        "level": "beginner",
+        "use": "gravel",
+        "date": "2026-06-15",
+        "helpful": 9,
+        "text": "Had to wait 10 days for the set-up appointment in my store. Bike itself is fine once adjusted."
+      }
+    ]
+  },
+  "accessoryReasons": {
+    "aerorun-pro": "Socks are designed around this shoe’s heel shape",
+    "aerosplit-shorts": "Same breathable fabric family",
+    "coretech-tee": "Completes the running kit",
+    "trail-pack-32": "Fits the frame-bag-free bikepacking set-up",
+    "aeroshell-jacket": "Packs into a jersey pocket for windy gravel descents",
+    "run-socks-ankle": "Cool feet on long rides"
+  }
+}

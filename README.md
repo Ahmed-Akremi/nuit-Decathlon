@@ -23,6 +23,48 @@ Le site est 100 % statique (Vite + React) : `dist/` peut être hébergé tel que
 (Vercel, Netlify, GitHub Pages…). Les routes utilisent le hash (`/#/product?id=…`),
 donc aucune règle de réécriture n'est nécessaire.
 
+### API backend (Rust)
+
+Prérequis : Rust 1.80 ou plus (`rustup`).
+
+```bash
+npm run build      # construit le site dans dist/
+npm run api        # API + site sur http://localhost:8080
+```
+
+Le dossier `backend/` est un serveur **Rust (axum + tokio)** qui sert l'API et le site
+(`dist/`, avec retour sur `index.html`). Variables : `PORT` (défaut 8080), `STATIC_DIR`
+(défaut `../dist`).
+
+| Méthode | Route | Rôle |
+| --- | --- | --- |
+| GET | `/api/health` | État du service |
+| GET | `/api/products` | Catalogue (produits simples et techniques) |
+| GET | `/api/products/{id}` | Fiche complète (géométrie, composants, terrains…) |
+| GET | `/api/products/{id}/reviews?level=&use=&topic=&sort=` | Avis analysés, classés pour le visiteur + résumé |
+| GET | `/api/products/{id}/size?height=&inseam=&shoe=` | Guide des tailles intelligent |
+| GET | `/api/products/{id}/workshop` | Services atelier, magasins, créneaux pris |
+| POST | `/api/bookings` | Réserver un créneau (refus en cas de double réservation) |
+| GET | `/api/bookings` | Réservations |
+
+Le moteur Rust (`backend/src/engine.rs`) applique les mêmes règles que le moteur du navigateur
+(`src/productDetails.js`). Les données viennent d'une seule source : `npm run export:catalog`
+régénère `backend/data/catalog.json` à partir du front.
+
+### Tests
+
+```bash
+npm test           # moteur du navigateur (node:test, 10 tests)
+npm run test:api   # backend Rust : 8 tests unitaires + 12 tests de l'API HTTP
+npm run test:all   # les deux
+```
+
+Ce qui est couvert : analyse des avis (thèmes, tonalité bornée), classement personnalisé
+et filtres, résumé « aiment / à surveiller », guide des tailles (pointure, hauteur +
+entrejambe avec sécurité d'enjambement), réservations atelier (validation, conflit 409),
+erreurs 400/404, service du site avec retour sur `index.html`, et un test qui vérifie
+que les données du backend sont à jour par rapport au front.
+
 ### Pages à tester en priorité
 
 | Page | URL | Ce qu'elle montre |
@@ -90,6 +132,8 @@ complexité du produit (`complexity: 'simple' | 'technical'` dans `src/productDe
 
 ## Choix techniques
 
+- **Backend Rust** (axum, tokio, serde) : API typée, rapide et sans état partagé risqué
+  (réservations protégées par un `Mutex`), testée de bout en bout avec `tower::ServiceExt`.
 - **Vite 8 + React 19**, pages chargées à la demande, état global dans `src/store.jsx`
   (persisté dans `localStorage` : jumeau, panier, préférences d'accessibilité).
 - **three.js** pour les scènes 3D (jumeau, vélo, orbe du styliste).
