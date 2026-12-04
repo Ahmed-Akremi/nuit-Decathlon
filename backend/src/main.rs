@@ -1,4 +1,4 @@
-use smart_twin_api::{app, catalog::Catalog, AppState};
+use smart_twin_api::{ai::ClaudeClient, app, catalog::Catalog, AppState};
 use std::{net::SocketAddr, path::PathBuf};
 use tracing_subscriber::EnvFilter;
 
@@ -10,7 +10,9 @@ async fn main() {
 
     let port: u16 = std::env::var("PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(8080);
     let static_dir = PathBuf::from(std::env::var("STATIC_DIR").unwrap_or_else(|_| "../dist".into()));
-    let state = AppState::new(Catalog::embedded());
+    let claude = ClaudeClient::from_env();
+    tracing::info!("Claude: {} ({})", if claude.enabled() { "on" } else { "off, rule engine only" }, claude.model);
+    let state = AppState::with_claude(Catalog::embedded(), claude);
     let router = app(state, Some(static_dir.clone()));
 
     let addr = SocketAddr::from(([0, 0, 0, 0], port));

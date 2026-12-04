@@ -9,9 +9,13 @@
 //! - `GET  /api/products/{id}/workshop`
 //! - `POST /api/bookings`  `{ productId, serviceId, store, slot }`
 //! - `GET  /api/bookings`
+//! - `GET  /api/ai/status`
+//! - `GET  /api/products/{id}/ai/review-summary?level=&use=`  (Claude, rules as fallback)
+//! - `GET  /api/products/{id}/ai/explain?level=beginner|expert` (Claude, rules as fallback)
 //!
 //! Any other path serves the built front end (`dist/`), when configured.
 
+pub mod ai;
 pub mod catalog;
 pub mod engine;
 
@@ -27,6 +31,7 @@ use engine::Visitor;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use std::{
+    collections::HashMap,
     path::PathBuf,
     sync::{Arc, Mutex},
 };
@@ -39,11 +44,24 @@ use tower_http::{
 pub struct AppState {
     pub catalog: Arc<Catalog>,
     pub bookings: Arc<Mutex<Vec<Booking>>>,
+    pub claude: Arc<ai::ClaudeClient>,
+    /// Claude answers, keyed by task + product + visitor, so a page reload costs nothing.
+    pub ai_cache: Arc<Mutex<HashMap<String, serde_json::Value>>>,
 }
 
 impl AppState {
+    /// Without an LLM: the AI routes answer with the rule engine.
     pub fn new(catalog: Catalog) -> Self {
-        Self { catalog: Arc::new(catalog), bookings: Arc::new(Mutex::new(Vec::new())) }
+        Self::with_claude(catalog, ai::ClaudeClient::disabled())
+    }
+
+    pub fn with_claude(catalog: Catalog, claude: ai::ClaudeClient) -> Self {
+        Self {
+            catalog: Arc::new(catalog),
+            bookings: Arc::new(Mutex::new(Vec::new())),
+            claude: Arc::new(claude),
+            ai_cache: Arc::new(Mutex::new(HashMap::new())),
+        }
     }
 }
 
@@ -205,6 +223,85 @@ async fn list_bookings(State(state): State<AppState>) -> Json<serde_json::Value>
     Json(json!({ "bookings": *state.bookings.lock().unwrap() }))
 }
 
+#[derive(Debug, Deserialize, Default)]
+pub struct AiQuery {
+    pub level: Option<String>,
+    #[serde(rename = "use")]
+    pub usage: Option<String>,
+}
+
+fn level_of(q: &AiQuery) -> Result<String, ApiError> {
+    let level = q.level.clone().unwrap_or_else(|| "beginner".into());
+    if !["beginner", "expert"].contains(&level.as_str()) {
+        return Err(ApiError::BadRequest("level must be 'beginner' or 'expert'".into()));
+    }
+    Ok(level)
+}
+
+async fn ai_status(State(state): State<AppState>) -> Json<serde_json::Value> {
+    Json(json!({ "enabled": state.claude.enabled(), "model": state.claude.model }))
+}
+
+/// Asks Claude (or reads the cache); on any failure returns the rule-based answer.
+async fn with_claude(
+    state: &AppState,
+    cache_key: String,
+    system: &str,
+    prompt: String,
+    schema: serde_json::Value,
+    rules: impl FnOnce() -> serde_json::Value,
+) -> serde_json::Value {
+    if let Some(hit) = state.ai_cache.lock().unwrap().get(&cache_key).cloned() {
+        return json!({ "source": "claude", "model": state.claude.model, "cached": true, "result": hit });
+    }
+    match state.claude.json(system, &prompt, &schema).await {
+        Ok(result) => {
+            state.ai_cache.lock().unwrap().insert(cache_key, result.clone());
+            json!({ "source": "claude", "model": state.claude.model, "cached": false, "result": result })
+        }
+        Err(error) => {
+            if error != ai::AiError::Disabled {
+                tracing::warn!("Claude unavailable, using rules: {error}");
+            }
+            json!({ "source": "rules", "fallbackReason": error.to_string(), "result": rules() })
+        }
+    }
+}
+
+async fn ai_review_summary(
+    State(state): State<AppState>,
+    Path(id): Path<String>,
+    Query(q): Query<AiQuery>,
+) -> ApiResult<serde_json::Value> {
+    let product = find(&state, &id)?.clone();
+    let level = level_of(&q)?;
+    let usage = q.usage.clone().unwrap_or_default();
+    let reviews = state.catalog.reviews_for(&id).to_vec();
+    if reviews.is_empty() {
+        return Err(ApiError::NotFound(format!("'{id}' has no reviews")));
+    }
+    let prompt = ai::review_prompt(&product, &reviews, &level, &usage);
+    let rules = || {
+        let s = engine::summarise(&reviews);
+        json!({ "headline": format!("Rated {:.1}/5 by {} customers", s.average, reviews.len()), "pros": s.pros, "cons": s.cons, "forYou": "" })
+    };
+    let key = format!("reviews:{id}:{level}:{usage}");
+    Ok(Json(with_claude(&state, key, ai::REVIEW_SYSTEM, prompt, ai::review_summary_schema(), rules).await))
+}
+
+async fn ai_explain(
+    State(state): State<AppState>,
+    Path(id): Path<String>,
+    Query(q): Query<AiQuery>,
+) -> ApiResult<serde_json::Value> {
+    let product = find(&state, &id)?.clone();
+    let level = level_of(&q)?;
+    let prompt = ai::explain_prompt(&product, &level);
+    let key = format!("explain:{id}:{level}");
+    let rules = || ai::explain_with_rules(&product, &level);
+    Ok(Json(with_claude(&state, key, ai::EXPLAIN_SYSTEM, prompt, ai::explain_schema(), rules).await))
+}
+
 /// API router (no static files): what the tests exercise.
 pub fn api_router(state: AppState) -> Router {
     Router::new()
@@ -215,6 +312,9 @@ pub fn api_router(state: AppState) -> Router {
         .route("/api/products/{id}/size", get(product_size))
         .route("/api/products/{id}/workshop", get(product_workshop))
         .route("/api/bookings", get(list_bookings).post(create_booking))
+        .route("/api/ai/status", get(ai_status))
+        .route("/api/products/{id}/ai/review-summary", get(ai_review_summary))
+        .route("/api/products/{id}/ai/explain", get(ai_explain))
         .with_state(state)
 }
 

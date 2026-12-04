@@ -6,5 +6,7 @@ export default defineConfig({
   server: {
     port: 4173,
     host: true,
+    // Rust API (npm run api) for the Level 4 AI routes.
+    proxy: { '/api': 'http://localhost:8080' },
   },
 })

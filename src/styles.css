@@ -15066,3 +15066,10 @@ html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after {
 @media print {
   .a11y-fab, .a11y-panel, .skip-link { display: none; }
 }
+
+/* Level 4: answers written by Claude */
+.pdp-ai-source { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #3643BA; color: #fff; font-size: 11px; letter-spacing: 0.02em; text-transform: none; }
+.pdp-ai-loading { color: #a3aaeb; font-style: italic; }
+.pdp-ai-foryou { margin-top: 6px !important; padding-left: 10px; border-left: 3px solid #3643BA; }
+.pdp-ai-points { display: grid; gap: 8px; margin: 12px 0; padding-left: 18px; line-height: 1.55; }
+html.a11y-still .pdp-ai-loading { font-style: normal; }

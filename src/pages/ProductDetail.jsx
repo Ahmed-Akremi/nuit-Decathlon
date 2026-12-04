@@ -37,6 +37,55 @@ const TOPIC_LABELS = {
 
 // ---------------------------------------------------------------- shared bits
 
+/**
+ * Level 4: asks the Rust API, which calls Claude (and falls back to its rules).
+ * Returns null while loading, or when there is no API (static hosting, offline):
+ * the page then keeps the in-browser engine.
+ */
+function useAi(path) {
+  const [state, setState] = useState({ path: null, data: null })
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch(path, { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => setState({ path, data }))
+      .catch(() => !controller.signal.aborted && setState({ path, data: null }))
+    return () => controller.abort()
+  }, [path])
+  return { loading: state.path !== path, data: state.path === path ? state.data : null }
+}
+
+function AiBadge({ answer }) {
+  if (answer?.source !== 'claude') return null
+  return <span className="pdp-ai-source" title={answer.model}>Written by Claude</span>
+}
+
+function AiExplain({ product }) {
+  const { prefs } = useStore()
+  const { loading, data } = useAi(`/api/products/${encodeURIComponent(product.id)}/ai/explain?level=${prefs.level}`)
+  if (!product.complexity) return null
+  if (!loading && data?.source !== 'claude') return null // the sheet above already shows the rule-based text
+  const sheet = data?.result
+  return (
+    <Section id="ai-explain" eyebrow={prefs.level === 'expert' ? 'EXPERT BRIEF' : 'IN PLAIN WORDS'} title="This product, explained for you" className="pdp-extra pdp-ai-explain">
+      <div aria-live="polite" aria-busy={loading}>
+        {loading ? (
+          <p className="pdp-ai-loading"><Sparkles size={14} /> Claude is rewriting this sheet for a {prefs.level === 'expert' ? 'expert' : 'beginner'}…</p>
+        ) : (
+          <>
+            <p className="pdp-ai-label"><Sparkles size={14} /> {sheet.headline} <AiBadge answer={data} /></p>
+            <p className="pdp-lead">{sheet.intro}</p>
+            <ul className="pdp-ai-points">
+              {sheet.points.map((p, i) => <li key={i}><strong>{p.title}</strong>{p.text && <> — {p.text}</>}</li>)}
+            </ul>
+            {sheet.tip && <p className="pdp-ticks"><Check size={15} /> {sheet.tip}</p>}
+          </>
+        )}
+      </div>
+    </Section>
+  )
+}
+
 function LevelSwitch() {
   const { prefs, setPrefs } = useStore()
   return (
@@ -152,6 +201,8 @@ function SmartReviews({ product }) {
   const [topic, setTopic] = useState('')
   const [sort, setSort] = useState('smart')
   const summary = useMemo(() => summariseReviews(reviews), [reviews])
+  const ai = useAi(`/api/products/${encodeURIComponent(product.id)}/ai/review-summary?level=${prefs.level}&use=${encodeURIComponent(use)}`)
+  const claude = ai.data?.source === 'claude' ? ai.data.result : null
   const ranked = useMemo(() => {
     const list = rankReviews(reviews, { level: prefs.level, use, topic })
     if (sort === 'recent') return [...list].sort((a, b) => b.date.localeCompare(a.date))
@@ -168,11 +219,21 @@ function SmartReviews({ product }) {
           <StarRating value={product.rating} count={product.reviews} />
         </div>
         <div className="pdp-review-ai" aria-live="polite">
-          <p className="pdp-ai-label"><Sparkles size={14} /> Summary of {reviews.length} detailed reviews</p>
-          <p>
-            <strong>Customers like:</strong> {summary.pros.map((t) => TOPIC_LABELS[t].toLowerCase()).join(', ') || '—'}.{' '}
-            <strong>Watch out for:</strong> {summary.cons.map((t) => TOPIC_LABELS[t].toLowerCase()).join(', ') || 'nothing major'}.
-          </p>
+          <p className="pdp-ai-label"><Sparkles size={14} /> Summary of {reviews.length} detailed reviews <AiBadge answer={ai.data} /></p>
+          {claude ? (
+            <>
+              <p><strong>{claude.headline}</strong></p>
+              <p><strong>Customers like:</strong> {claude.pros.join(' · ') || '—'}.</p>
+              <p><strong>Watch out for:</strong> {claude.cons.join(' · ') || 'nothing major'}.</p>
+              {claude.forYou && <p className="pdp-ai-foryou">{claude.forYou}</p>}
+            </>
+          ) : (
+            <p>
+              {ai.loading && <span className="pdp-ai-loading">Asking Claude… </span>}
+              <strong>Customers like:</strong> {summary.pros.map((t) => TOPIC_LABELS[t].toLowerCase()).join(', ') || '—'}.{' '}
+              <strong>Watch out for:</strong> {summary.cons.map((t) => TOPIC_LABELS[t].toLowerCase()).join(', ') || 'nothing major'}.
+            </p>
+          )}
         </div>
       </div>
 
@@ -558,6 +619,7 @@ export default function ProductDetail() {
         </div>
       )}
 
+      <AiExplain product={product} />
       <Accessories product={product} />
       <Repairability product={product} />
       <SmartReviews product={product} />

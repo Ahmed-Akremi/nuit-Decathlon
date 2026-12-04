@@ -35,7 +35,11 @@ npm run api        # API + site sur http://localhost:8080
 
 Le dossier `backend/` est un serveur **Rust (axum + tokio)** qui sert l'API et le site
 (`dist/`, avec retour sur `index.html`). Variables : `PORT` (défaut 8080), `STATIC_DIR`
-(défaut `../dist`).
+(défaut `../dist`), `ANTHROPIC_API_KEY` (active Claude pour le niveau 4, facultatif),
+`CLAUDE_MODEL` (défaut `claude-opus-5-5`).
+
+En développement, `npm run dev` redirige `/api` vers `http://localhost:8080` : lancez
+`npm run api` dans un second terminal pour avoir les réponses de Claude dans la page.
 
 | Méthode | Route | Rôle |
 | --- | --- | --- |
@@ -47,6 +51,9 @@ Le dossier `backend/` est un serveur **Rust (axum + tokio)** qui sert l'API et l
 | GET | `/api/products/{id}/workshop` | Services atelier, magasins, créneaux pris |
 | POST | `/api/bookings` | Réserver un créneau (refus en cas de double réservation) |
 | GET | `/api/bookings` | Réservations |
+| GET | `/api/ai/status` | Claude activé ou non, modèle utilisé |
+| GET | `/api/products/{id}/ai/review-summary?level=&use=` | Résumé des avis écrit par Claude pour ce visiteur |
+| GET | `/api/products/{id}/ai/explain?level=beginner|expert` | Fiche produit réécrite par Claude pour le niveau |
 
 Le moteur Rust (`backend/src/engine.rs`) applique les mêmes règles que le moteur du navigateur
 (`src/productDetails.js`). Les données viennent d'une seule source : `npm run export:catalog`
@@ -56,14 +63,15 @@ régénère `backend/data/catalog.json` à partir du front.
 
 ```bash
 npm test           # moteur du navigateur (node:test, 10 tests)
-npm run test:api   # backend Rust : 8 tests unitaires + 12 tests de l'API HTTP
+npm run test:api   # backend Rust : 8 tests unitaires + 12 tests de l'API HTTP + 7 tests IA
 npm run test:all   # les deux
 ```
 
 Ce qui est couvert : analyse des avis (thèmes, tonalité bornée), classement personnalisé
 et filtres, résumé « aiment / à surveiller », guide des tailles (pointure, hauteur +
 entrejambe avec sécurité d'enjambement), réservations atelier (validation, conflit 409),
-erreurs 400/404, service du site avec retour sur `index.html`, et un test qui vérifie
+appels à Claude contre un faux serveur local (en-têtes, schéma JSON, cache, repli sur les
+règles en cas d'erreur, de refus ou de réponse invalide), erreurs 400/404, service du site avec retour sur `index.html`, et un test qui vérifie
 que les données du backend sont à jour par rapport au front.
 
 ### Pages à tester en priorité
@@ -125,9 +133,18 @@ complexité du produit (`complexity: 'simple' | 'technical'` dans `src/productDe
   négative), puis classé pour le visiteur (même niveau, même pratique, utilité, fraîcheur).
   Chaque avis indique **pourquoi** il est affiché, et un résumé « Les clients aiment / À surveiller »
   est généré.
-- Ce moteur tourne **dans le navigateur**, sans clé d'API : aucune donnée personnelle ne sort de
-  l'appareil, et la démo fonctionne même hors ligne. Il peut être remplacé par un appel à un LLM
-  (même entrée : avis + profil, même sortie : thèmes, tonalité, résumé).
+- **Un vrai LLM : Claude (Anthropic)**, appelé par le backend Rust (`backend/src/ai.rs`) :
+  - **résumé des avis** pour *ce* visiteur : verdict, points forts, points à surveiller et une
+    phrase « pour vous » selon son niveau et sa pratique (`/ai/review-summary`) ;
+  - **réécriture de la fiche produit** : en mots simples pour un débutant, avec le vocabulaire
+    technique et les chiffres pour un expert (`/ai/explain`), section « This product, explained for you ».
+  - Réponses en **JSON contraint par un schéma** (*structured outputs*), donc toujours affichables ;
+    consigne de n'utiliser que les faits du catalogue et des avis (pas d'invention).
+  - La clé reste **sur le serveur** ; seules les données produit et le texte des avis sont envoyés
+    (ni nom de client, ni photo). Les réponses sont mises en cache par produit et profil.
+  - **Repli automatique** : sans clé, en cas d'erreur réseau, de refus ou de réponse invalide, l'API
+    répond avec le moteur à règles, et la page indique la source (badge « Written by Claude »).
+    Sans backend (hébergement statique, hors ligne), le moteur du navigateur prend le relais.
 
 ---
 
@@ -150,8 +167,9 @@ complexité du produit (`complexity: 'simple' | 'technical'` dans `src/productDe
 
 - Développement assisté par **Claude Code** (Anthropic) : intégration, génération des modèles
   3D par script, page produit adaptative, accessibilité, fusion du travail de l'équipe.
-- Dans le produit : moteur local d'analyse et de classement des avis et adaptation du contenu au
-  niveau de l'utilisateur (voir Niveau 4).
+- Dans le produit : **Claude** (`claude-opus-5-5`, API Messages) résume les avis et réécrit la
+  fiche selon le niveau ; un moteur à règles local analyse et classe les avis et sert de repli
+  (voir Niveau 4).
 
 ## Difficultés rencontrées
 
