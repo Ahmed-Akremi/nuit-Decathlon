@@ -120,10 +120,12 @@ export function applyRealisticAppearance(human, appearance) {
   mats.shoes.color.set(appearance.shoeColor || '#F5F7FA')
   mats.dress.color.set(appearance.dressColor || (appearance.topStyle === 'dress' ? topColor : '#141418'))
 
-  const topStyle = ['tee', 'jacket', 'dress'].includes(appearance.topStyle)
-    ? appearance.topStyle
-    : human.bodyType === 'female' ? 'dress' : 'tee'
-  const bottomStyle = appearance.bottomStyle === 'leggings' ? 'leggings' : 'shorts'
+  // Catalogue styles map onto the fitted meshes: a cycling jersey is a tee cut,
+  // full-length pants use the leggings layer pushed out a little further.
+  const TOP_MESH = { tee: 'tee', jersey: 'tee', jacket: 'jacket', dress: 'dress' }
+  const BOTTOM_MESH = { shorts: 'shorts', leggings: 'leggings', pants: 'leggings' }
+  const topStyle = TOP_MESH[appearance.topStyle] || (human.bodyType === 'female' ? 'dress' : 'tee')
+  const bottomStyle = BOTTOM_MESH[appearance.bottomStyle] || 'shorts'
   const visible = new Set(['shoes', 'soles'])
   if (topStyle === 'dress') DRESS_PARTS.forEach((p) => visible.add(p))
   else {
@@ -133,6 +135,11 @@ export function applyRealisticAppearance(human, appearance) {
   GARMENTS.forEach((name) => {
     if (parts[name]) parts[name].visible = visible.has(name)
   })
+
+  // Size preview: looser or tighter garments around the body axis.
+  const loosen = (names, k) => names.forEach((n) => parts[n]?.scale.set(k, 1, k))
+  loosen(['tee', 'jacket', ...DRESS_PARTS], appearance.topGarmentScale || 1)
+  loosen(['shorts', 'leggings'], (appearance.bottomGarmentScale || 1) * (appearance.bottomStyle === 'pants' ? 1.04 : 1))
 
   // Scale from the feet so the twin always stands on the platform.
   const heightScale = Math.max(0.88, Math.min(1.1, (appearance.height || 178) / 178))

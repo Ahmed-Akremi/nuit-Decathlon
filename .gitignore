@@ -1,0 +1,4 @@
+*.log
+.shots/*.png
+.vite/
+node_modules/

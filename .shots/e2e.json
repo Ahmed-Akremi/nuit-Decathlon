@@ -138,52 +138,130 @@
     "value": "#/try-on|true|2"
   },
   {
-    "name": "select second top",
+    "name": "six try-on categories",
     "pass": true,
-    "detail": "OK",
-    "value": "OK"
+    "detail": 6,
+    "value": 6
   },
   {
-    "name": "top colour swatch",
-    "pass": true,
-    "detail": "\"OK\"",
-    "value": "OK"
-  },
-  {
-    "name": "bottoms tab",
-    "pass": true,
-    "detail": "OK",
-    "value": "OK"
-  },
-  {
-    "name": "bottoms options rendered",
-    "pass": true,
-    "detail": 2,
-    "value": 2
-  },
-  {
-    "name": "bottoms colour swatch",
+    "name": "select second garment",
     "pass": true,
     "detail": "\"OK\"",
     "value": "OK"
   },
   {
-    "name": "shoes tab",
+    "name": "second garment active",
+    "pass": true,
+    "detail": "Velocity Run Tee",
+    "value": "Velocity Run Tee"
+  },
+  {
+    "name": "garment colour swatch",
+    "pass": true,
+    "detail": "\"OK\"",
+    "value": "OK"
+  },
+  {
+    "name": "colour swatch active",
+    "pass": true,
+    "detail": "true",
+    "value": "true"
+  },
+  {
+    "name": "jackets category",
     "pass": true,
     "detail": "OK",
     "value": "OK"
   },
   {
-    "name": "shoes options rendered",
+    "name": "jackets category active",
     "pass": true,
-    "detail": 3,
-    "value": 3
+    "detail": "Running jackets|WindShield Lite Jacket",
+    "value": "Running jackets|WindShield Lite Jacket"
   },
   {
-    "name": "size chip change",
+    "name": "size chip XXL",
+    "pass": true,
+    "detail": "OK",
+    "value": "OK"
+  },
+  {
+    "name": "size XXL active",
+    "pass": true,
+    "detail": "XXL",
+    "value": "XXL"
+  },
+  {
+    "name": "preferred fit loose",
+    "pass": true,
+    "detail": "OK",
+    "value": "OK"
+  },
+  {
+    "name": "fit loose active",
+    "pass": true,
+    "detail": "Loose fit|L",
+    "value": "Loose fit|L"
+  },
+  {
+    "name": "smart fit analysis rows",
+    "pass": true,
+    "detail": 5,
+    "value": 5
+  },
+  {
+    "name": "size comparison rows",
+    "pass": true,
+    "detail": 6,
+    "value": 6
+  },
+  {
+    "name": "compare selects size",
+    "pass": true,
+    "detail": "\"OK\"",
+    "value": "OK"
+  },
+  {
+    "name": "compare size active",
     "pass": true,
     "detail": "M",
     "value": "M"
+  },
+  {
+    "name": "rotate avatar to back",
+    "pass": true,
+    "detail": "OK",
+    "value": "OK"
+  },
+  {
+    "name": "back view active",
+    "pass": true,
+    "detail": "Back",
+    "value": "Back"
+  },
+  {
+    "name": "auto rotate toggles",
+    "pass": true,
+    "detail": "OK",
+    "value": "OK"
+  },
+  {
+    "name": "auto rotate active",
+    "pass": true,
+    "detail": 1,
+    "value": 1
+  },
+  {
+    "name": "reset view",
+    "pass": true,
+    "detail": "OK",
+    "value": "OK"
+  },
+  {
+    "name": "front view restored",
+    "pass": true,
+    "detail": "Front|0",
+    "value": "Front|0"
   },
   {
     "name": "size guide opens",
@@ -192,10 +270,10 @@
     "value": "OK"
   },
   {
-    "name": "size guide modal",
+    "name": "size guide modal table",
     "pass": true,
-    "detail": true,
-    "value": true
+    "detail": "true|7",
+    "value": "true|7"
   },
   {
     "name": "size guide closes",
@@ -216,7 +294,7 @@
     "value": 1
   },
   {
-    "name": "add look to bag",
+    "name": "add garment to bag",
     "pass": true,
     "detail": "OK",
     "value": "OK"
@@ -224,8 +302,8 @@
   {
     "name": "cart open with items",
     "pass": true,
-    "detail": "true|3",
-    "value": "true|3"
+    "detail": "true|1",
+    "value": "true|1"
   },
   {
     "name": "close cart",
@@ -506,8 +584,8 @@
   {
     "name": "products count",
     "pass": true,
-    "detail": 13,
-    "value": 13
+    "detail": 22,
+    "value": 22
   },
   {
     "name": "category running filter",
@@ -518,8 +596,8 @@
   {
     "name": "filtered count smaller",
     "pass": true,
-    "detail": "4|4",
-    "value": "4|4"
+    "detail": "8|8",
+    "value": "8|8"
   },
   {
     "name": "remove filter chip",
@@ -590,8 +668,8 @@
   {
     "name": "full grid restored",
     "pass": true,
-    "detail": 13,
-    "value": 13
+    "detail": 22,
+    "value": 22
   },
   {
     "name": "wishlist toggle",
@@ -626,8 +704,8 @@
   {
     "name": "cart has item + promo",
     "pass": true,
-    "detail": "true|4",
-    "value": "true|4"
+    "detail": "true|2",
+    "value": "true|2"
   },
   {
     "name": "promo applied",
@@ -752,8 +830,8 @@
   {
     "name": "rail products",
     "pass": true,
-    "detail": 6,
-    "value": 6
+    "detail": 15,
+    "value": 15
   },
   {
     "name": "rail next arrow",

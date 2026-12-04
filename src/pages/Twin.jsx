@@ -60,7 +60,7 @@ function MetricSlider({ metric, value, onChange }) {
 }
 
 export default function Twin() {
-  const { twin, setTwin, notify, navigate } = useStore()
+  const { twin, setTwin, setLook, notify, navigate } = useStore()
   const [step, setStep] = useState(0)
   const [scanning, setScanning] = useState(false)
   const [completed, setCompleted] = useState(false)
@@ -101,6 +101,7 @@ export default function Twin() {
     if (step < 2) setStep(step + 1)
     else {
       setTwin({ ...twin, scanned: true })
+      setLook((previous) => ({ ...previous, preferredFit: twin.fit || 'Regular' }))
       setCompleted(true)
       notify('Your digital twin is ready')
     }
